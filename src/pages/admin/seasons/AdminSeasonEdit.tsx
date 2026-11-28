@@ -214,7 +214,7 @@ export default function AdminSeasonEdit() {
             <button
               type="button"
               onClick={handleSetCurrent}
-              className="rounded-md border border-club-navy px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-club-navy hover:bg-club-navy/5"
+              className="rounded-md border border-club-navy px-3 py-1.5 text-xs font-semibold text-club-navy hover:bg-club-navy/5"
             >
               {t('seasons.form.setCurrent')}
             </button>
@@ -237,7 +237,7 @@ export default function AdminSeasonEdit() {
             <button
               type="button"
               onClick={() => setConfirmingDelete(true)}
-              className="rounded-md border border-club-line px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-club-muted hover:border-red-300 hover:text-red-600"
+              className="rounded-md border border-club-line px-3 py-1.5 text-xs font-semibold text-club-muted hover:border-red-300 hover:text-red-600"
             >
               {t('common.delete')}
             </button>
@@ -246,18 +246,18 @@ export default function AdminSeasonEdit() {
       </div>
 
       {season.is_current && (
-        <span className="mb-4 inline-block rounded-full bg-club-navy/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-club-navy">
+        <span className="mb-4 inline-block rounded-full bg-club-navy/10 px-2 py-0.5 text-[10px] font-semibold text-club-navy">
           {t('common.currentSeason')}
         </span>
       )}
 
       <section className="mb-8">
-        <h2 className="mb-3 font-display text-sm font-semibold uppercase tracking-wider text-club-navy">
+        <h2 className="mb-3 font-display text-sm font-semibold text-club-navy">
           {t('seasons.basicInfo')}
         </h2>
         <form onSubmit={handleSave} className="grid max-w-md gap-3">
           <div>
-            <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+            <label className="mb-1 block text-xs font-medium text-club-muted">
               {t('seasons.form.labelShort')}
             </label>
             <input
@@ -269,7 +269,7 @@ export default function AdminSeasonEdit() {
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+            <label className="mb-1 block text-xs font-medium text-club-muted">
               {t('seasons.form.startDate')}{t('common.optional')}
             </label>
             <input
@@ -280,7 +280,7 @@ export default function AdminSeasonEdit() {
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+            <label className="mb-1 block text-xs font-medium text-club-muted">
               {t('seasons.form.endDate')}{t('common.optional')}
             </label>
             <input
@@ -296,7 +296,7 @@ export default function AdminSeasonEdit() {
           <button
             type="submit"
             disabled={saving}
-            className="rounded-md bg-club-navy px-4 py-2 text-sm font-semibold uppercase tracking-wide text-white hover:opacity-90 disabled:opacity-50 md:w-fit md:justify-self-end"
+            className="rounded-md bg-club-navy px-4 py-2 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-50 md:w-fit md:justify-self-end"
           >
             {t('common.save')}
           </button>
@@ -305,14 +305,14 @@ export default function AdminSeasonEdit() {
 
       <section>
         <div className="mb-3 flex items-center justify-between">
-          <h2 className="font-display text-sm font-semibold uppercase tracking-wider text-club-navy">
+          <h2 className="font-display text-sm font-semibold text-club-navy">
             {t('seasons.standingsHeading')}
           </h2>
           <button
             type="button"
             onClick={() => setShowStandingForm((v) => !v)}
             disabled={availableCompetitions.length === 0}
-            className="rounded-md border border-club-navy px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-club-navy hover:bg-club-navy/5 disabled:opacity-40"
+            className="rounded-md border border-club-navy px-3 py-1.5 text-xs font-semibold text-club-navy hover:bg-club-navy/5 disabled:opacity-40"
           >
             {showStandingForm ? t('common.cancel') : t('seasons.addStanding')}
           </button>
@@ -328,7 +328,7 @@ export default function AdminSeasonEdit() {
             className="mb-4 grid gap-3 rounded-lg border border-club-line bg-white p-4 md:grid-cols-4"
           >
             <div className="md:col-span-2">
-              <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+              <label className="mb-1 block text-xs font-medium text-club-muted">
                 {t('seasons.form.competition')}
               </label>
               <select
@@ -346,7 +346,7 @@ export default function AdminSeasonEdit() {
               </select>
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+              <label className="mb-1 block text-xs font-medium text-club-muted">
                 {t('seasons.form.finalPosition')}{t('common.optional')}
               </label>
               <input
@@ -357,7 +357,7 @@ export default function AdminSeasonEdit() {
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+              <label className="mb-1 block text-xs font-medium text-club-muted">
                 {t('seasons.form.played')}
               </label>
               <input
@@ -368,7 +368,7 @@ export default function AdminSeasonEdit() {
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+              <label className="mb-1 block text-xs font-medium text-club-muted">
                 {t('seasons.form.won')}
               </label>
               <input
@@ -379,7 +379,7 @@ export default function AdminSeasonEdit() {
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+              <label className="mb-1 block text-xs font-medium text-club-muted">
                 {t('seasons.form.drawn')}
               </label>
               <input
@@ -390,7 +390,7 @@ export default function AdminSeasonEdit() {
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+              <label className="mb-1 block text-xs font-medium text-club-muted">
                 {t('seasons.form.lost')}
               </label>
               <input
@@ -401,7 +401,7 @@ export default function AdminSeasonEdit() {
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+              <label className="mb-1 block text-xs font-medium text-club-muted">
                 {t('seasons.form.goalsFor')}
               </label>
               <input
@@ -412,7 +412,7 @@ export default function AdminSeasonEdit() {
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+              <label className="mb-1 block text-xs font-medium text-club-muted">
                 {t('seasons.form.goalsAgainst')}
               </label>
               <input
@@ -427,7 +427,7 @@ export default function AdminSeasonEdit() {
 
             <button
               type="submit"
-              className="rounded-md bg-club-navy px-4 py-2 text-sm font-semibold uppercase tracking-wide text-white hover:opacity-90 md:col-span-4 md:w-fit md:justify-self-end"
+              className="rounded-md bg-club-navy px-4 py-2 text-sm font-semibold text-white hover:opacity-90 md:col-span-4 md:w-fit md:justify-self-end"
             >
               {t('common.add')}
             </button>
@@ -449,7 +449,7 @@ export default function AdminSeasonEdit() {
                       <span className="text-xs text-club-muted">{t('seasons.position', { n: s.final_position })}</span>
                     )}
                     {s.title && (
-                      <span className="rounded-full bg-club-gold/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-club-gold">
+                      <span className="rounded-full bg-club-gold/15 px-2 py-0.5 text-[10px] font-semibold text-club-gold">
                         🏆 {titleResultLabels[s.title.result]}
                       </span>
                     )}

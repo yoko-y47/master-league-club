@@ -6,7 +6,7 @@ import { getNavItems } from './navItems'
 function childLinkClasses({ isActive }: { isActive: boolean }) {
   return [
     'block rounded-md px-4 py-2 text-sm transition-colors',
-    isActive ? 'bg-club-navy/10 font-medium text-club-navy' : 'text-club-ink hover:bg-club-bg',
+    isActive ? 'bg-club-bg font-semibold text-club-navy' : 'text-club-ink hover:bg-club-bg',
   ].join(' ')
 }
 
@@ -26,7 +26,7 @@ export default function NavMenu({ onNavigate }: { onNavigate: () => void }) {
               onClick={onNavigate}
               className={({ isActive }) =>
                 [
-                  'block px-4 py-3 font-display text-sm font-semibold uppercase tracking-wider',
+                  'block px-4 py-3 font-display text-xl font-bold',
                   isActive ? 'text-club-navy' : 'text-club-ink',
                 ].join(' ')
               }
@@ -43,7 +43,7 @@ export default function NavMenu({ onNavigate }: { onNavigate: () => void }) {
             <button
               type="button"
               onClick={() => setOpenLabel(isOpen ? null : item.label)}
-              className="flex w-full items-center justify-between px-4 py-3 font-display text-sm font-semibold uppercase tracking-wider text-club-ink"
+              className="flex w-full items-center justify-between px-4 py-3 font-display text-xl font-bold text-club-ink"
               aria-expanded={isOpen}
             >
               {item.label}

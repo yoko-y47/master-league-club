@@ -154,7 +154,7 @@ export default function ScreenshotImport({ opponentName, clubName, players, onAp
     )
   }
 
-  const sectionTitle = 'mb-2 mt-5 text-xs font-bold uppercase tracking-wider text-club-navy'
+  const sectionTitle = 'mb-2 mt-5 text-xs font-bold text-club-navy'
   const rowClass = 'mb-2 grid items-center gap-2'
 
   function renderSlot(kind: ScreenshotKind) {

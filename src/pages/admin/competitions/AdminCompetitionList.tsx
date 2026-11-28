@@ -93,7 +93,7 @@ export default function AdminCompetitionList() {
             if (showForm) resetForm()
             setShowForm((v) => !v)
           }}
-          className="h-fit rounded-md bg-club-navy px-4 py-2 text-xs font-semibold uppercase tracking-wide text-white hover:opacity-90"
+          className="h-fit rounded-md bg-club-navy px-4 py-2 text-xs font-semibold text-white hover:opacity-90"
         >
           {showForm ? t('common.cancel') : t('competitions.newCompetition')}
         </button>
@@ -105,7 +105,7 @@ export default function AdminCompetitionList() {
           className="mb-6 grid gap-3 rounded-lg border border-club-line bg-white p-4 md:grid-cols-3"
         >
           <div className="md:col-span-2">
-            <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+            <label className="mb-1 block text-xs font-medium text-club-muted">
               {t('competitions.form.name')}
             </label>
             <input
@@ -117,7 +117,7 @@ export default function AdminCompetitionList() {
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+            <label className="mb-1 block text-xs font-medium text-club-muted">
               {t('competitions.form.type')}
             </label>
             <select
@@ -133,7 +133,7 @@ export default function AdminCompetitionList() {
             </select>
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+            <label className="mb-1 block text-xs font-medium text-club-muted">
               {t('competitions.form.tier')}{t('common.optional')}
             </label>
             <input
@@ -149,7 +149,7 @@ export default function AdminCompetitionList() {
           <button
             type="submit"
             disabled={submitting}
-            className="rounded-md bg-club-navy px-4 py-2 text-sm font-semibold uppercase tracking-wide text-white hover:opacity-90 disabled:opacity-50 md:col-span-3 md:w-fit md:justify-self-end"
+            className="rounded-md bg-club-navy px-4 py-2 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-50 md:col-span-3 md:w-fit md:justify-self-end"
           >
             {t('common.create')}
           </button>

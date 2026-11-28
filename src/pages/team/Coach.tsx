@@ -48,7 +48,7 @@ export default function Coach() {
         <>
           {current.length > 0 && (
             <section className="mb-8">
-              <h2 className="mb-3 border-l-4 border-club-gold pl-2 font-display text-sm font-bold uppercase tracking-wider text-club-navy">
+              <h2 className="mb-3 border-b-2 border-club-navy pb-1.5 font-display text-2xl font-extrabold leading-none text-club-navy">
                 {t('coach.currentHeading')}
               </h2>
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -71,7 +71,7 @@ export default function Coach() {
 
           {past.length > 0 && (
             <section>
-              <h2 className="mb-3 border-l-4 border-club-gold pl-2 font-display text-sm font-bold uppercase tracking-wider text-club-navy">
+              <h2 className="mb-3 border-b-2 border-club-navy pb-1.5 font-display text-2xl font-extrabold leading-none text-club-navy">
                 {t('coach.pastHeading')}
               </h2>
               <div className="divide-y divide-club-line rounded-lg border border-club-line bg-white">

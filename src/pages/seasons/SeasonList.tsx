@@ -45,7 +45,7 @@ export default function SeasonList() {
               <div className="flex items-center gap-2">
                 <span className="font-display text-sm font-bold text-club-navy">{season.label}</span>
                 {season.is_current && (
-                  <span className="rounded-full bg-club-gold px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-club-navy">
+                  <span className="rounded-full bg-club-gold px-2 py-0.5 text-[10px] font-bold text-club-navy">
                     {t('common.current')}
                   </span>
                 )}

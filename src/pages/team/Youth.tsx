@@ -103,7 +103,7 @@ export default function Youth() {
                     </div>
                   </div>
                   {row.status === 'b_registered' && (
-                    <span className="shrink-0 rounded-full bg-club-bg px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-club-muted">
+                    <span className="shrink-0 rounded-full bg-club-bg px-2 py-0.5 text-[10px] font-semibold text-club-muted">
                       {statusLabels.b_registered}
                     </span>
                   )}
@@ -113,7 +113,7 @@ export default function Youth() {
           )}
 
           <section>
-            <h2 className="mb-3 border-l-4 border-club-gold pl-2 font-display text-sm font-bold uppercase tracking-wider text-club-navy">
+            <h2 className="mb-3 border-b-2 border-club-navy pb-1.5 font-display text-2xl font-extrabold leading-none text-club-navy">
               {t('youth.promotionsHeading')}
             </h2>
             {promotions.length === 0 ? (

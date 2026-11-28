@@ -81,7 +81,7 @@ export default function Schedule() {
               <div className="min-w-0 flex-1">
                 <div className="font-display text-sm font-bold text-club-navy">
                   vs {match.opponent_name}{' '}
-                  <span className="rounded-full bg-club-bg px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-club-muted">
+                  <span className="rounded-full bg-club-bg px-1.5 py-0.5 text-[9px] font-semibold text-club-muted">
                     {homeAwayLabels[match.home_away]}
                   </span>
                 </div>

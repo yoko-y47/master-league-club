@@ -165,7 +165,7 @@ export default function Rankings() {
         <div className="overflow-x-auto rounded-lg border border-club-line bg-white">
           <table className="w-full min-w-[640px] text-sm">
             <thead>
-              <tr className="bg-club-navy text-left text-xs uppercase tracking-wider text-white/70">
+              <tr className="bg-club-navy text-left text-xs text-white/70">
                 <th className="px-4 py-3 font-bold text-white">{t('rankings.col.player')}</th>
                 {columns.map((col) => (
                   <th key={col.key} className="px-3 py-3 text-right font-bold">

@@ -1,10 +1,8 @@
 export default function PublicPageHeading({ title, description }: { title: string; description?: string }) {
   return (
-    <div className="mb-8 border-l-4 border-club-gold pl-4 md:pl-5">
-      <h1 className="font-display text-3xl font-extrabold uppercase tracking-wide text-club-navy md:text-4xl">
-        {title}
-      </h1>
-      {description && <p className="mt-2 text-sm text-club-muted">{description}</p>}
+    <div className="mb-8 border-b-2 border-club-navy pb-4">
+      <h1 className="font-display text-4xl font-black leading-none text-club-navy md:text-6xl">{title}</h1>
+      {description && <p className="mt-3 max-w-xl text-sm leading-relaxed text-club-muted">{description}</p>}
     </div>
   )
 }

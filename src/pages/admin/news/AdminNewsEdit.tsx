@@ -168,7 +168,7 @@ export default function AdminNewsEdit() {
           <button
             type="button"
             onClick={() => setConfirmingDelete(true)}
-            className="shrink-0 rounded-md border border-club-line px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-club-muted hover:border-red-300 hover:text-red-600"
+            className="shrink-0 rounded-md border border-club-line px-3 py-1.5 text-xs font-semibold text-club-muted hover:border-red-300 hover:text-red-600"
           >
             {t('common.delete')}
           </button>
@@ -177,7 +177,7 @@ export default function AdminNewsEdit() {
 
       <form onSubmit={handleSave} className="grid max-w-xl gap-3 md:grid-cols-2">
         <div className="md:col-span-2">
-          <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+          <label className="mb-1 block text-xs font-medium text-club-muted">
             {t('news.form.title')}
           </label>
           <input
@@ -189,7 +189,7 @@ export default function AdminNewsEdit() {
           />
         </div>
         <div>
-          <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+          <label className="mb-1 block text-xs font-medium text-club-muted">
             {t('news.form.category')}{t('common.optional')}
           </label>
           <input
@@ -200,7 +200,7 @@ export default function AdminNewsEdit() {
           />
         </div>
         <div>
-          <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+          <label className="mb-1 block text-xs font-medium text-club-muted">
             {t('news.form.coverImageUrl')}{t('common.optional')}
           </label>
           <div className="flex items-center gap-3">
@@ -214,7 +214,7 @@ export default function AdminNewsEdit() {
               placeholder="https://..."
               className="min-w-0 flex-1 rounded-md border border-club-line px-3 py-2 text-sm focus:border-club-navy focus:outline-none"
             />
-            <label className="shrink-0 cursor-pointer rounded-md border border-club-navy px-3 py-2 text-xs font-semibold uppercase tracking-wide text-club-navy hover:bg-club-navy/5">
+            <label className="shrink-0 cursor-pointer rounded-md border border-club-navy px-3 py-2 text-xs font-semibold text-club-navy hover:bg-club-navy/5">
               {uploadingImage ? t('uniforms.uploading') : t('news.form.uploadImage')}
               <input
                 type="file"
@@ -231,7 +231,7 @@ export default function AdminNewsEdit() {
           </div>
         </div>
         <div className="md:col-span-2">
-          <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+          <label className="mb-1 block text-xs font-medium text-club-muted">
             {t('news.form.body')}{t('common.optional')}
           </label>
           <textarea
@@ -248,7 +248,7 @@ export default function AdminNewsEdit() {
           </label>
           {published && (
             <div className="mt-2 max-w-xs">
-              <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+              <label className="mb-1 block text-xs font-medium text-club-muted">
                 {t('news.form.publishedDate')}
               </label>
               <input
@@ -266,7 +266,7 @@ export default function AdminNewsEdit() {
         <button
           type="submit"
           disabled={saving}
-          className="rounded-md bg-club-navy px-4 py-2 text-sm font-semibold uppercase tracking-wide text-white hover:opacity-90 disabled:opacity-50 md:col-span-2 md:w-fit md:justify-self-end"
+          className="rounded-md bg-club-navy px-4 py-2 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-50 md:col-span-2 md:w-fit md:justify-self-end"
         >
           {t('common.save')}
         </button>

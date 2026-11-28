@@ -88,7 +88,7 @@ export default function CompetitionList() {
                 <span className="font-display text-sm font-bold text-club-navy">{h.competition_name}</span>
                 <span className="text-xs text-club-muted">{h.season_label}</span>
               </div>
-              <span className="rounded-full bg-club-gold/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-club-gold">
+              <span className="rounded-full bg-club-gold/15 px-2 py-0.5 text-[10px] font-semibold text-club-gold">
                 {titleResultLabels[h.result]}
               </span>
             </div>

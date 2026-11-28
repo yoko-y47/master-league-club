@@ -123,7 +123,7 @@ export default function AdminTransferList() {
             setShowForm((v) => !v)
           }}
           disabled={players.length === 0}
-          className="h-fit rounded-md bg-club-navy px-4 py-2 text-xs font-semibold uppercase tracking-wide text-white hover:opacity-90 disabled:opacity-40"
+          className="h-fit rounded-md bg-club-navy px-4 py-2 text-xs font-semibold text-white hover:opacity-90 disabled:opacity-40"
         >
           {showForm ? t('common.cancel') : t('transfers.newTransfer')}
         </button>
@@ -141,7 +141,7 @@ export default function AdminTransferList() {
           className="mb-6 grid gap-3 rounded-lg border border-club-line bg-white p-4 md:grid-cols-3"
         >
           <div>
-            <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+            <label className="mb-1 block text-xs font-medium text-club-muted">
               {t('transfers.form.player')}
             </label>
             <select
@@ -159,7 +159,7 @@ export default function AdminTransferList() {
             </select>
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+            <label className="mb-1 block text-xs font-medium text-club-muted">
               {t('transfers.form.date')}
             </label>
             <input
@@ -171,7 +171,7 @@ export default function AdminTransferList() {
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+            <label className="mb-1 block text-xs font-medium text-club-muted">
               {t('transfers.form.type')}
             </label>
             <select
@@ -187,7 +187,7 @@ export default function AdminTransferList() {
             </select>
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+            <label className="mb-1 block text-xs font-medium text-club-muted">
               {t('transfers.form.fromClub')}{t('common.optional')}
             </label>
             <input
@@ -198,7 +198,7 @@ export default function AdminTransferList() {
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+            <label className="mb-1 block text-xs font-medium text-club-muted">
               {t('transfers.form.toClub')}{t('common.optional')}
             </label>
             <input
@@ -209,7 +209,7 @@ export default function AdminTransferList() {
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+            <label className="mb-1 block text-xs font-medium text-club-muted">
               {t('transfers.form.fee')}{t('common.optional')}
             </label>
             <input
@@ -225,7 +225,7 @@ export default function AdminTransferList() {
           <button
             type="submit"
             disabled={submitting}
-            className="rounded-md bg-club-navy px-4 py-2 text-sm font-semibold uppercase tracking-wide text-white hover:opacity-90 disabled:opacity-50 md:col-span-3 md:w-fit md:justify-self-end"
+            className="rounded-md bg-club-navy px-4 py-2 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-50 md:col-span-3 md:w-fit md:justify-self-end"
           >
             {t('common.add')}
           </button>
@@ -243,7 +243,7 @@ export default function AdminTransferList() {
               <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="font-display text-sm font-semibold text-club-navy">{transfer.player_name}</span>
-                  <span className="rounded-full bg-club-bg px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-club-muted">
+                  <span className="rounded-full bg-club-bg px-2 py-0.5 text-[10px] font-semibold text-club-muted">
                     {transferTypeLabels[transfer.transfer_type]}
                   </span>
                 </div>

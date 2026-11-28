@@ -76,50 +76,63 @@ export default function MatchDetail() {
 
   return (
     <>
-      <div className="mb-8 overflow-hidden rounded-lg bg-club-navy text-white">
-        <div className="flex items-center gap-2 border-b border-white/10 bg-club-navy-2 px-6 py-3 text-xs font-bold uppercase tracking-[0.3em] text-club-gold md:px-10">
-          {match.competition_name}
-          {match.round_label ? ` ・ ${match.round_label}` : ''}
-        </div>
-        <div className="flex flex-col items-center gap-3 px-6 py-7 text-center md:px-10">
+      <div className="mb-10 bg-club-navy text-white">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-white/15 px-5 py-3 text-sm md:px-10">
+          <span className="font-bold text-club-gold">{match.competition_name}</span>
+          {match.round_label && <span>{match.round_label}</span>}
+          <span className="text-white/60">
+            {match.match_date} ・ {match.season_label}
+          </span>
           {result && (
             <span
-              className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold ${resultColors[result]}`}
+              className={`ml-auto inline-flex h-6 w-6 items-center justify-center rounded-sm text-xs font-black ${resultColors[result]}`}
             >
               {resultLabels[result]}
             </span>
           )}
-          <h1 className="font-display text-2xl font-extrabold uppercase tracking-wide md:text-4xl">
-            vs {match.opponent_name}
-            <span className="ml-2 align-middle text-sm font-bold text-club-gold">
-              ({homeAwayLabels[match.home_away]})
-            </span>
-          </h1>
-          <div className="font-display text-3xl font-black tracking-wide md:text-5xl">
-            {match.home_score !== null && match.away_score !== null
-              ? `${match.home_score} - ${match.away_score}`
-              : t('common.unplayed')}
+        </div>
+        <h1 className="sr-only">
+          {match.home_away === 'home' ? club?.name : match.opponent_name} vs{' '}
+          {match.home_away === 'home' ? match.opponent_name : club?.name}
+        </h1>
+        <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 px-5 py-8 md:gap-8 md:px-10 md:py-12">
+          <div className="text-right font-display text-2xl font-black leading-tight md:text-5xl">
+            {match.home_away === 'home' ? club?.name : match.opponent_name}
           </div>
-          <div className="text-sm font-medium text-white/60">
-            {match.match_date} ・ {match.season_label}
+          <div className="scoreboard-digit text-7xl md:text-[10rem]">
+            {match.home_score !== null && match.away_score !== null ? (
+              <>
+                {match.home_score}
+                <span className="px-1 text-club-gold md:px-3">–</span>
+                {match.away_score}
+              </>
+            ) : (
+              <span className="text-3xl md:text-5xl">{t('common.unplayed')}</span>
+            )}
           </div>
+          <div className="text-left font-display text-2xl font-black leading-tight md:text-5xl">
+            {match.home_away === 'home' ? match.opponent_name : club?.name}
+          </div>
+        </div>
+        <div className="border-t border-white/15 px-5 py-2.5 text-xs text-white/60 md:px-10">
+          {homeAwayLabels[match.home_away]}
         </div>
       </div>
 
       <div className="grid gap-6 md:grid-cols-2">
         <section>
-          <h2 className="mb-3 border-l-4 border-club-gold pl-2 font-display text-sm font-bold uppercase tracking-wider text-club-navy">
+          <h2 className="mb-3 border-b-2 border-club-navy pb-1.5 font-display text-2xl font-extrabold leading-none text-club-navy">
             {t('matches.startingXI')}
           </h2>
           {starters.length === 0 ? (
             <p className="text-sm text-club-muted">{t('matches.startingEmpty')}</p>
           ) : (
-            <div className="divide-y divide-club-line rounded-lg border border-club-line bg-white">
+            <div className="divide-y divide-club-line">
               {starters.map((stat) => (
                 <Link
                   key={stat.id}
                   to={`/players/${stat.player_id}`}
-                  className="flex items-center justify-between gap-3 px-4 py-2.5 hover:bg-club-bg"
+                  className="flex items-center justify-between gap-3 px-1 py-2.5 hover:bg-white"
                 >
                   <div>
                     <span className="text-sm font-medium text-club-navy">{stat.player_name}</span>
@@ -140,18 +153,18 @@ export default function MatchDetail() {
         </section>
 
         <section>
-          <h2 className="mb-3 border-l-4 border-club-gold pl-2 font-display text-sm font-bold uppercase tracking-wider text-club-navy">
+          <h2 className="mb-3 border-b-2 border-club-navy pb-1.5 font-display text-2xl font-extrabold leading-none text-club-navy">
             {t('matches.bench')}
           </h2>
           {bench.length === 0 ? (
             <p className="text-sm text-club-muted">{t('matches.benchEmpty')}</p>
           ) : (
-            <div className="divide-y divide-club-line rounded-lg border border-club-line bg-white">
+            <div className="divide-y divide-club-line">
               {bench.map((stat) => (
                 <Link
                   key={stat.id}
                   to={`/players/${stat.player_id}`}
-                  className="flex items-center justify-between gap-3 px-4 py-2.5 hover:bg-club-bg"
+                  className="flex items-center justify-between gap-3 px-1 py-2.5 hover:bg-white"
                 >
                   <span className="text-sm font-medium text-club-navy">{stat.player_name}</span>
                   <div className="shrink-0 text-xs text-club-muted">
@@ -167,12 +180,12 @@ export default function MatchDetail() {
       </div>
 
       {teamStats && teamStatRows.length > 0 && (
-        <section className="mt-8">
-          <h2 className="mb-3 border-l-4 border-club-gold pl-2 font-display text-sm font-bold uppercase tracking-wider text-club-navy">
+        <section className="mt-10">
+          <h2 className="mb-3 border-b-2 border-club-navy pb-1.5 font-display text-2xl font-extrabold leading-none text-club-navy">
             {t('matches.teamStats.heading')}
           </h2>
-          <div className="rounded-lg border border-club-line bg-white px-4 py-3 md:px-6">
-            <div className="mb-2 flex items-center justify-between gap-4 text-xs font-bold text-club-navy">
+          <div className="py-2">
+            <div className="mb-3 flex items-center justify-between gap-4 text-sm font-bold text-club-navy">
               <span className="truncate">{club?.name ?? ''}</span>
               <span className="truncate text-right">{match.opponent_name}</span>
             </div>
@@ -185,11 +198,11 @@ export default function MatchDetail() {
                 return (
                   <div key={key}>
                     <div className="flex items-baseline justify-between text-sm">
-                      <span className="w-12 font-bold text-club-navy">{teamStats.own[key] ?? '-'}</span>
+                      <span className="w-12 font-display text-2xl font-black text-club-navy">{teamStats.own[key] ?? '-'}</span>
                       <span className="text-xs text-club-muted">{t(`matches.teamStat.${key}`)}</span>
-                      <span className="w-12 text-right font-bold text-club-navy">{teamStats.opponent[key] ?? '-'}</span>
+                      <span className="w-12 text-right font-display text-2xl font-black text-club-navy">{teamStats.opponent[key] ?? '-'}</span>
                     </div>
-                    <div className="mt-1 flex h-1.5 gap-0.5 overflow-hidden rounded-full">
+                    <div className="mt-1 flex h-2 gap-0.5 overflow-hidden">
                       <div className="bg-club-gold" style={{ width: `${ownRatio}%` }} />
                       <div className="bg-club-line" style={{ width: `${100 - ownRatio}%` }} />
                     </div>

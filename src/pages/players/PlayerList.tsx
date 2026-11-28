@@ -76,7 +76,7 @@ export default function PlayerList() {
                     <span
                       aria-label={t('players.contractExpiringSoon')}
                       title={t('players.contractExpiringSoon')}
-                      className="rounded-full bg-amber-100 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-amber-700"
+                      className="rounded-full bg-amber-100 px-1.5 py-0.5 text-[9px] font-semibold text-amber-700"
                     >
                       {t('players.contractShort')}
                     </span>

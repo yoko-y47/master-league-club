@@ -111,7 +111,7 @@ export default function ImageCropModal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
       <div className="w-full max-w-sm rounded-lg bg-white p-5">
-        <h2 className="mb-3 font-display text-sm font-semibold uppercase tracking-wider text-club-navy">
+        <h2 className="mb-3 font-display text-sm font-semibold text-club-navy">
           {t('crop.title')}
         </h2>
 
@@ -156,7 +156,7 @@ export default function ImageCropModal({
           <button
             type="button"
             onClick={onCancel}
-            className="rounded-md border border-club-line px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-club-muted hover:bg-club-bg"
+            className="rounded-md border border-club-line px-3 py-1.5 text-xs font-semibold text-club-muted hover:bg-club-bg"
           >
             {t('common.cancel')}
           </button>
@@ -164,7 +164,7 @@ export default function ImageCropModal({
             type="button"
             onClick={handleCrop}
             disabled={!naturalSize}
-            className="rounded-md bg-club-navy px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-white hover:opacity-90 disabled:opacity-50"
+            className="rounded-md bg-club-navy px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90 disabled:opacity-50"
           >
             {t('crop.apply')}
           </button>

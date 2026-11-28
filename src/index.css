@@ -1,17 +1,24 @@
-@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Noto+Sans+JP:wght@400;500;700&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --color-club-navy: #0d1b3e;
-  --color-club-navy-2: #16275c;
-  --color-club-bg: #f5f6f8;
-  --color-club-line: #e2e5eb;
-  --color-club-ink: #0f172a;
-  --color-club-muted: #64748b;
-  --color-club-gold: #c9a227;
+  /* 塩の街らしい冷たい白と、紋章の紺。金は差し色にだけ使う */
+  --color-club-navy: #13263e;
+  --color-club-navy-2: #1f3c5e;
+  --color-club-bg: #eceeea;
+  --color-club-line: #c9d0d2;
+  --color-club-ink: #0d1826;
+  --color-club-muted: #566475;
+  --color-club-gold: #d2a22a;
 
-  --font-display: 'Oswald', 'Inter', sans-serif;
-  --font-sans: 'Inter', sans-serif;
+  --font-display: 'Archivo', 'Noto Sans JP', sans-serif;
+  --font-sans: 'Archivo', 'Noto Sans JP', sans-serif;
+
+  /* 角丸は控えめに。ピルは rounded-full のまま */
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --radius-xl: 6px;
 }
 
 :root {
@@ -26,33 +33,63 @@ html, body, #root {
 
 body {
   @apply bg-club-bg text-club-ink antialiased font-sans;
+  font-feature-settings: 'tnum' 1;
+}
+
+/* 見出しと数字は極細幅。本文は標準幅のまま */
+.font-display {
+  font-stretch: 72%;
+  letter-spacing: 0.005em;
+}
+
+/* スコアボードの数字（試合結果の主役） */
+.scoreboard-digit {
+  font-family: var(--font-display);
+  font-stretch: 62%;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  line-height: 0.85;
+  letter-spacing: -0.01em;
+}
+
+/* キーボード操作のフォーカスを見えるように */
+:focus-visible {
+  outline: 2px solid var(--color-club-gold);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* Dark mode: token overrides plus a few literal-colour classes the components use directly. */
 .dark {
   color-scheme: dark;
   --kit-stage: #111a2e;
-  --color-club-bg: #080e1c;
-  --color-club-line: #22304b;
-  --color-club-ink: #e6ebf5;
-  --color-club-muted: #94a3b8;
+  --color-club-bg: #0a121e;
+  --color-club-line: #223249;
+  --color-club-ink: #e6ebf3;
+  --color-club-muted: #93a3b8;
 }
 
 .dark .bg-white {
-  background-color: #111a2e;
+  background-color: #101c2d;
 }
 
 .dark .text-club-navy {
-  color: #dbe4f5;
+  color: #dbe4f3;
 }
 
 .dark .bg-club-ink {
-  background-color: #050a14;
+  background-color: #060c16;
 }
 
 /* Keep navy text on gold buttons/badges readable. */
 .dark .bg-club-gold {
-  color: #0d1b3e;
+  color: #13263e;
 }
 
 /* iOS Safari zooms in on focus when a form control's font-size is under 16px. */

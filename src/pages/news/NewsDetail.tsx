@@ -41,7 +41,7 @@ export default function NewsDetail() {
         />
       )}
       {article.category && (
-        <div className="mb-3 inline-block rounded-full bg-club-gold px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-club-navy">
+        <div className="mb-3 inline-block rounded-full bg-club-gold px-3 py-1 text-[10px] font-bold text-club-navy">
           {article.category}
         </div>
       )}

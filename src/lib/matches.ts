@@ -42,9 +42,9 @@ export function matchResult(match: Match): MatchResult | null {
 
 export const resultLabels: Record<MatchResult, string> = { win: 'W', draw: 'D', loss: 'L' }
 export const resultColors: Record<MatchResult, string> = {
-  win: 'bg-green-100 text-green-700',
-  draw: 'bg-club-bg text-club-muted',
-  loss: 'bg-red-100 text-red-700',
+  win: 'bg-emerald-700 text-white',
+  draw: 'bg-slate-400 text-white',
+  loss: 'bg-red-700 text-white',
 }
 
 export const MATCH_POSITIONS = [

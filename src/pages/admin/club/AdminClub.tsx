@@ -79,7 +79,7 @@ export default function AdminClub() {
 
       <form onSubmit={handleSubmit} className="grid max-w-xl gap-3 md:grid-cols-2">
         <div className="md:col-span-2">
-          <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+          <label className="mb-1 block text-xs font-medium text-club-muted">
             {t('onboarding.clubName')}
           </label>
           <input
@@ -91,7 +91,7 @@ export default function AdminClub() {
           />
         </div>
         <div>
-          <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+          <label className="mb-1 block text-xs font-medium text-club-muted">
             {t('onboarding.shortName')}{t('common.optional')}
           </label>
           <input
@@ -102,7 +102,7 @@ export default function AdminClub() {
           />
         </div>
         <div>
-          <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+          <label className="mb-1 block text-xs font-medium text-club-muted">
             {t('onboarding.foundedYear')}{t('common.optional')}
           </label>
           <input
@@ -113,7 +113,7 @@ export default function AdminClub() {
           />
         </div>
         <div>
-          <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+          <label className="mb-1 block text-xs font-medium text-club-muted">
             {t('adminClub.stadiumName')}{t('common.optional')}
           </label>
           <input
@@ -124,7 +124,7 @@ export default function AdminClub() {
           />
         </div>
         <div>
-          <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+          <label className="mb-1 block text-xs font-medium text-club-muted">
             {t('adminClub.logoUrl')}{t('common.optional')}
           </label>
           <input
@@ -136,7 +136,7 @@ export default function AdminClub() {
           />
         </div>
         <div className="md:col-span-2">
-          <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+          <label className="mb-1 block text-xs font-medium text-club-muted">
             {t('adminClub.description')}{t('common.optional')}
           </label>
           <textarea
@@ -153,7 +153,7 @@ export default function AdminClub() {
         <button
           type="submit"
           disabled={saving}
-          className="rounded-md bg-club-navy px-4 py-2 text-sm font-semibold uppercase tracking-wide text-white hover:opacity-90 disabled:opacity-50 md:col-span-2 md:w-fit md:justify-self-end"
+          className="rounded-md bg-club-navy px-4 py-2 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-50 md:col-span-2 md:w-fit md:justify-self-end"
         >
           {t('common.save')}
         </button>

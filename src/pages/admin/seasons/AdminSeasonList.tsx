@@ -100,7 +100,7 @@ export default function AdminSeasonList() {
             if (showForm) resetForm()
             setShowForm((v) => !v)
           }}
-          className="h-fit rounded-md bg-club-navy px-4 py-2 text-xs font-semibold uppercase tracking-wide text-white hover:opacity-90"
+          className="h-fit rounded-md bg-club-navy px-4 py-2 text-xs font-semibold text-white hover:opacity-90"
         >
           {showForm ? t('common.cancel') : t('seasons.newSeason')}
         </button>
@@ -112,7 +112,7 @@ export default function AdminSeasonList() {
           className="mb-6 grid gap-3 rounded-lg border border-club-line bg-white p-4 md:grid-cols-2"
         >
           <div className="md:col-span-2">
-            <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+            <label className="mb-1 block text-xs font-medium text-club-muted">
               {t('seasons.form.label')}
             </label>
             <input
@@ -124,7 +124,7 @@ export default function AdminSeasonList() {
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+            <label className="mb-1 block text-xs font-medium text-club-muted">
               {t('seasons.form.startDate')}{t('common.optional')}
             </label>
             <input
@@ -135,7 +135,7 @@ export default function AdminSeasonList() {
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+            <label className="mb-1 block text-xs font-medium text-club-muted">
               {t('seasons.form.endDate')}{t('common.optional')}
             </label>
             <input
@@ -160,7 +160,7 @@ export default function AdminSeasonList() {
           <button
             type="submit"
             disabled={submitting}
-            className="rounded-md bg-club-navy px-4 py-2 text-sm font-semibold uppercase tracking-wide text-white hover:opacity-90 disabled:opacity-50 md:col-span-2 md:w-fit md:justify-self-end"
+            className="rounded-md bg-club-navy px-4 py-2 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-50 md:col-span-2 md:w-fit md:justify-self-end"
           >
             {t('common.create')}
           </button>
@@ -179,7 +179,7 @@ export default function AdminSeasonList() {
                 <div className="flex items-center gap-2">
                   <span className="font-display text-sm font-semibold text-club-navy">{season.label}</span>
                   {season.is_current && (
-                    <span className="rounded-full bg-club-navy/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-club-navy">
+                    <span className="rounded-full bg-club-navy/10 px-2 py-0.5 text-[10px] font-semibold text-club-navy">
                       {t('common.current')}
                     </span>
                   )}

@@ -103,8 +103,8 @@ export default function KitArchiveStage() {
     else groups.push({ season, kits: [k] })
   }
 
-  const btn = 'rounded-md border border-club-line px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-club-ink hover:border-club-gold'
-  const btnOn = 'rounded-md border border-club-gold bg-club-gold px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-club-navy'
+  const btn = 'rounded-md border border-club-line px-3 py-1.5 text-xs font-semibold text-club-ink hover:border-club-gold'
+  const btnOn = 'rounded-md border border-club-gold bg-club-gold px-3 py-1.5 text-xs font-semibold text-club-navy'
 
   return (
     <div className="space-y-4">
@@ -152,7 +152,7 @@ export default function KitArchiveStage() {
             <img src={selected.thumbnailUrl} alt="" className="h-16 w-16 rounded-md border border-club-line object-contain" />
           )}
           <div className="min-w-0 flex-1">
-            <div className="font-display text-lg font-bold uppercase tracking-wide text-club-navy">{selected.name}</div>
+            <div className="font-display text-lg font-bold text-club-navy">{selected.name}</div>
             <div className="text-xs text-club-muted">
               {selected.season ?? t('kits.seasonUnset')} ・ {typeLabel(selected)}
               {selected.variant ? ` ・ ${selected.variant}` : ''} ・ {t('kits.collar')} {currentCollar} {COLLAR_STYLES[currentCollar]}
@@ -165,7 +165,7 @@ export default function KitArchiveStage() {
             {t('kits.backToRack')}
           </button>
           <div className="w-full border-t border-club-line pt-3">
-            <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-club-muted">{t('kits.form.collar')}</div>
+            <div className="mb-2 text-xs font-semibold text-club-muted">{t('kits.form.collar')}</div>
             <div className="flex flex-wrap gap-1.5" role="group" aria-label={t('kits.form.collar')}>
               {collarNumbers.map((n) => (
                 <button
@@ -190,7 +190,7 @@ export default function KitArchiveStage() {
         <div className="space-y-4">
           {groups.map((g) => (
             <section key={g.season}>
-              <h2 className="mb-2 border-l-4 border-club-gold pl-2 font-display text-sm font-bold uppercase tracking-wider text-club-navy">
+              <h2 className="mb-2 border-b-2 border-club-navy pb-1.5 font-display text-2xl font-extrabold leading-none text-club-navy">
                 {g.season}
               </h2>
               <div className="flex flex-wrap gap-2">

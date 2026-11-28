@@ -105,7 +105,7 @@ export default function AdminUniformList() {
         <div className="space-y-8">
           {seasons.map((season) => (
             <section key={season.id}>
-              <h2 className="mb-3 font-display text-sm font-semibold uppercase tracking-wider text-club-navy">
+              <h2 className="mb-3 font-display text-sm font-semibold text-club-navy">
                 {season.label}
               </h2>
               <div className="grid gap-4 sm:grid-cols-3">
@@ -115,7 +115,7 @@ export default function AdminUniformList() {
                   const isUploading = uploadingKey === key
                   return (
                     <div key={kitType} className="rounded-lg border border-club-line bg-white p-4">
-                      <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-club-muted">
+                      <div className="mb-2 text-xs font-semibold text-club-muted">
                         {kitTypeLabels[kitType]}
                       </div>
                       {uniform ? (
@@ -130,7 +130,7 @@ export default function AdminUniformList() {
                         </div>
                       )}
                       <div className="flex items-center gap-2">
-                        <label className="cursor-pointer rounded-md bg-club-navy px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-white hover:opacity-90">
+                        <label className="cursor-pointer rounded-md bg-club-navy px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90">
                           {isUploading ? t('uniforms.uploading') : uniform ? t('uniforms.replace') : t('uniforms.upload')}
                           <input
                             type="file"

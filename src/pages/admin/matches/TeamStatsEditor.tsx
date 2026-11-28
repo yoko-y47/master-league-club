@@ -81,7 +81,7 @@ export default function TeamStatsEditor({ matchId, clubName, opponentName, refre
 
   return (
     <section className="mt-8">
-      <h2 className="mb-3 font-display text-sm font-semibold uppercase tracking-wider text-club-navy">
+      <h2 className="mb-3 font-display text-sm font-semibold text-club-navy">
         {t('matches.teamStats.heading')}
       </h2>
       {loading ? (
@@ -114,7 +114,7 @@ export default function TeamStatsEditor({ matchId, clubName, opponentName, refre
             <button
               type="submit"
               disabled={saving}
-              className="rounded-md bg-club-navy px-4 py-2 text-sm font-semibold uppercase tracking-wide text-white hover:opacity-90 disabled:opacity-50"
+              className="rounded-md bg-club-navy px-4 py-2 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-50"
             >
               {t('common.save')}
             </button>

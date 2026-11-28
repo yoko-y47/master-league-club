@@ -32,22 +32,22 @@ export default function PlayerCard({
 }) {
   const content = (
     <>
-      <div className="relative aspect-square w-full overflow-hidden rounded-md bg-club-bg">
+      <div className="relative aspect-[4/5] w-full overflow-hidden rounded-sm bg-club-line/60">
         {player.photo_url ? (
           <img src={player.photo_url} alt={player.full_name} className="h-full w-full object-cover" />
         ) : (
-          <div className="flex h-full w-full items-center justify-center font-display text-3xl font-semibold text-club-navy">
+          <div className="flex h-full w-full items-center justify-center font-display text-5xl font-black text-club-navy/40">
             {initials(player.full_name)}
           </div>
         )}
         {squadNumber !== null && squadNumber !== undefined && (
-          <div className="absolute left-2 top-1 font-display text-3xl font-bold leading-none text-club-navy drop-shadow-[0_1px_2px_rgba(255,255,255,0.8)] md:top-1.5 md:text-4xl">
+          <div className="scoreboard-digit absolute bottom-0 left-0 bg-club-navy px-2.5 pb-1.5 pt-2 text-3xl text-white md:text-4xl">
             {squadNumber}
           </div>
         )}
         {badge && <div className="absolute right-2 top-2">{badge}</div>}
       </div>
-      <div className="mt-2">
+      <div className="mt-2.5">
         <PlayerName player={player} size="md" />
         {subtitle && <div className="mt-0.5 text-xs text-club-muted">{subtitle}</div>}
         {footer && <div className="mt-1">{footer}</div>}
@@ -63,12 +63,12 @@ export default function PlayerCard({
     return (
       <Link
         to={to}
-        className="block rounded-lg border border-club-line bg-white p-3 transition-all hover:-translate-y-0.5 hover:border-club-gold hover:shadow-lg"
+        className="group block border-b-[3px] border-transparent pb-2 transition-colors hover:border-club-gold"
       >
         {content}
       </Link>
     )
   }
 
-  return <div className="rounded-lg border border-club-line bg-white p-3">{content}</div>
+  return <div className="pb-2">{content}</div>
 }

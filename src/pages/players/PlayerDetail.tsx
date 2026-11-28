@@ -122,18 +122,18 @@ export default function PlayerDetail() {
 
   return (
     <>
-      <div className="mb-8 overflow-hidden rounded-lg bg-club-navy">
+      <div className="mb-10 bg-club-navy">
         <div className="flex flex-col gap-5 p-6 sm:flex-row sm:items-center md:p-8">
-          <div className="w-40 shrink-0 sm:w-48">
+          <div className="w-44 shrink-0 sm:w-56">
             <PlayerCard player={player} squadNumber={currentMembership?.squad_number} bare />
           </div>
           <div>
             {player.given_name_en && (
-              <div className="font-display text-sm uppercase tracking-wide text-club-gold">
+              <div className="font-display text-sm text-club-gold">
                 {player.given_name_en}
               </div>
             )}
-            <h1 className="font-display text-2xl font-extrabold uppercase leading-tight tracking-wide text-white md:text-4xl">
+            <h1 className="font-display text-5xl font-black uppercase leading-[0.9] text-white md:text-8xl">
               {player.family_name_en || player.full_name}
             </h1>
             {player.name_kana && <p className="mt-1 text-sm text-white/50">{player.name_kana}</p>}
@@ -153,7 +153,7 @@ export default function PlayerDetail() {
       </div>
 
       <section className="mb-8">
-        <h2 className="mb-3 border-l-4 border-club-gold pl-2 font-display text-sm font-bold uppercase tracking-wider text-club-navy">
+        <h2 className="mb-3 border-b-2 border-club-navy pb-1.5 font-display text-2xl font-extrabold leading-none text-club-navy">
           {t('players.membershipHistoryHeading')}
         </h2>
         {memberships.length === 0 ? (
@@ -187,11 +187,11 @@ export default function PlayerDetail() {
                   </div>
                   <div className="flex shrink-0 items-center gap-2">
                     {expiringSoon && (
-                      <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-amber-700">
+                      <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-700">
                         {t('players.contractExpiringSoon')}
                       </span>
                     )}
-                    <span className="rounded-full bg-club-bg px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-club-muted">
+                    <span className="rounded-full bg-club-bg px-2 py-0.5 text-[10px] font-semibold text-club-muted">
                       {statusLabels[membership.status]}
                     </span>
                   </div>
@@ -204,7 +204,7 @@ export default function PlayerDetail() {
 
       <div className="grid gap-4 md:grid-cols-2">
         <section className="rounded-lg border border-club-line bg-white p-5">
-          <h2 className="mb-3 border-l-4 border-club-gold pl-2 font-display text-sm font-bold uppercase tracking-wider text-club-navy">
+          <h2 className="mb-3 border-b-2 border-club-navy pb-1.5 font-display text-2xl font-extrabold leading-none text-club-navy">
             {t('players.seasonStats')}
           </h2>
           {seasonStats.length === 0 ? (
@@ -229,7 +229,7 @@ export default function PlayerDetail() {
           )}
         </section>
         <section className="rounded-lg border border-club-line bg-white p-5">
-          <h2 className="mb-3 border-l-4 border-club-gold pl-2 font-display text-sm font-bold uppercase tracking-wider text-club-navy">
+          <h2 className="mb-3 border-b-2 border-club-navy pb-1.5 font-display text-2xl font-extrabold leading-none text-club-navy">
             {t('players.transferHistory')}
           </h2>
           {transfers.length === 0 ? (

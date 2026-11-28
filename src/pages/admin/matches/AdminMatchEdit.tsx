@@ -809,7 +809,7 @@ export default function AdminMatchEdit() {
             type="button"
             onClick={handleGenerateReport}
             disabled={generatingReport}
-            className="shrink-0 rounded-md border border-club-navy px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-club-navy hover:bg-club-navy/5 disabled:opacity-40"
+            className="shrink-0 rounded-md border border-club-navy px-3 py-1.5 text-xs font-semibold text-club-navy hover:bg-club-navy/5 disabled:opacity-40"
           >
             {generatingReport ? t('common.loading') : t('matches.generateReport')}
           </button>
@@ -835,7 +835,7 @@ export default function AdminMatchEdit() {
             <button
               type="button"
               onClick={() => setConfirmingDelete(true)}
-              className="shrink-0 rounded-md border border-club-line px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-club-muted hover:border-red-300 hover:text-red-600"
+              className="shrink-0 rounded-md border border-club-line px-3 py-1.5 text-xs font-semibold text-club-muted hover:border-red-300 hover:text-red-600"
             >
               {t('common.delete')}
             </button>
@@ -857,12 +857,12 @@ export default function AdminMatchEdit() {
       />
 
       <section className="mb-8">
-        <h2 className="mb-3 font-display text-sm font-semibold uppercase tracking-wider text-club-navy">
+        <h2 className="mb-3 font-display text-sm font-semibold text-club-navy">
           {t('matches.info.heading')}
         </h2>
         <form onSubmit={handleSave} className="grid max-w-xl gap-3 md:grid-cols-2">
           <div>
-            <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+            <label className="mb-1 block text-xs font-medium text-club-muted">
               {t('matches.form.matchDate')}
             </label>
             <input
@@ -874,7 +874,7 @@ export default function AdminMatchEdit() {
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+            <label className="mb-1 block text-xs font-medium text-club-muted">
               {t('matches.form.kickoffTime')}{t('common.optional')}
             </label>
             <input
@@ -885,7 +885,7 @@ export default function AdminMatchEdit() {
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+            <label className="mb-1 block text-xs font-medium text-club-muted">
               {t('matches.form.venue')}{t('common.optional')}
             </label>
             <input
@@ -896,7 +896,7 @@ export default function AdminMatchEdit() {
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+            <label className="mb-1 block text-xs font-medium text-club-muted">
               {t('matches.form.opponent')}
             </label>
             <input
@@ -908,7 +908,7 @@ export default function AdminMatchEdit() {
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+            <label className="mb-1 block text-xs font-medium text-club-muted">
               {t('matches.form.homeAway')}
             </label>
             <select
@@ -921,7 +921,7 @@ export default function AdminMatchEdit() {
             </select>
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+            <label className="mb-1 block text-xs font-medium text-club-muted">
               {t('matches.form.round')}{t('common.optional')}
             </label>
             <input
@@ -932,7 +932,7 @@ export default function AdminMatchEdit() {
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+            <label className="mb-1 block text-xs font-medium text-club-muted">
               {t('matches.form.homeScore')}
             </label>
             <input
@@ -943,7 +943,7 @@ export default function AdminMatchEdit() {
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+            <label className="mb-1 block text-xs font-medium text-club-muted">
               {t('matches.form.awayScore')}
             </label>
             <input
@@ -961,7 +961,7 @@ export default function AdminMatchEdit() {
           <button
             type="submit"
             disabled={saving}
-            className="rounded-md bg-club-navy px-4 py-2 text-sm font-semibold uppercase tracking-wide text-white hover:opacity-90 disabled:opacity-50 md:col-span-2 md:w-fit md:justify-self-end"
+            className="rounded-md bg-club-navy px-4 py-2 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-50 md:col-span-2 md:w-fit md:justify-self-end"
           >
             {t('common.save')}
           </button>
@@ -970,7 +970,7 @@ export default function AdminMatchEdit() {
 
       <section>
         <div className="mb-3 flex items-center justify-between">
-          <h2 className="font-display text-sm font-semibold uppercase tracking-wider text-club-navy">
+          <h2 className="font-display text-sm font-semibold text-club-navy">
             {t('matches.playerStatsHeading')}
           </h2>
           <button
@@ -980,7 +980,7 @@ export default function AdminMatchEdit() {
               setShowStatForm((v) => !v)
             }}
             disabled={!showStatForm && availablePlayers.length === 0}
-            className="rounded-md border border-club-navy px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-club-navy hover:bg-club-navy/5 disabled:opacity-40"
+            className="rounded-md border border-club-navy px-3 py-1.5 text-xs font-semibold text-club-navy hover:bg-club-navy/5 disabled:opacity-40"
           >
             {showStatForm ? t('common.cancel') : t('matches.addPlayer')}
           </button>
@@ -997,7 +997,7 @@ export default function AdminMatchEdit() {
             className="mb-4 grid gap-3 rounded-lg border border-club-line bg-white p-4 md:grid-cols-4"
           >
             <div className="md:col-span-2">
-              <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+              <label className="mb-1 block text-xs font-medium text-club-muted">
                 {t('matches.form.selectPlayer')}
               </label>
               {editingStatId ? (
@@ -1022,7 +1022,7 @@ export default function AdminMatchEdit() {
               )}
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+              <label className="mb-1 block text-xs font-medium text-club-muted">
                 {t('matches.form.usage')}
               </label>
               <select
@@ -1035,7 +1035,7 @@ export default function AdminMatchEdit() {
               </select>
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+              <label className="mb-1 block text-xs font-medium text-club-muted">
                 {t('matches.form.position')}
               </label>
               <select
@@ -1052,7 +1052,7 @@ export default function AdminMatchEdit() {
               </select>
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+              <label className="mb-1 block text-xs font-medium text-club-muted">
                 {t('matches.form.minutesPlayed')}
               </label>
               <input
@@ -1063,7 +1063,7 @@ export default function AdminMatchEdit() {
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+              <label className="mb-1 block text-xs font-medium text-club-muted">
                 {t('matches.form.rating')}{t('common.optional')}
               </label>
               <input
@@ -1079,7 +1079,7 @@ export default function AdminMatchEdit() {
 
             <button
               type="submit"
-              className="rounded-md bg-club-navy px-4 py-2 text-sm font-semibold uppercase tracking-wide text-white hover:opacity-90 md:col-span-4 md:w-fit md:justify-self-end"
+              className="rounded-md bg-club-navy px-4 py-2 text-sm font-semibold text-white hover:opacity-90 md:col-span-4 md:w-fit md:justify-self-end"
             >
               {editingStatId ? t('common.save') : t('common.add')}
             </button>
@@ -1095,7 +1095,7 @@ export default function AdminMatchEdit() {
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="font-display text-sm font-semibold text-club-navy">{stat.player_name}</span>
-                    <span className="rounded-full bg-club-bg px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-club-muted">
+                    <span className="rounded-full bg-club-bg px-2 py-0.5 text-[10px] font-semibold text-club-muted">
                       {stat.is_starting ? t('matches.stat.starting') : t('matches.stat.bench')}
                     </span>
                     {stat.position_played && <span className="text-xs text-club-muted">{stat.position_played}</span>}
@@ -1155,7 +1155,7 @@ export default function AdminMatchEdit() {
 
       <section className="mt-8">
         <div className="mb-3 flex items-center justify-between">
-          <h2 className="font-display text-sm font-semibold uppercase tracking-wider text-club-navy">
+          <h2 className="font-display text-sm font-semibold text-club-navy">
             {t('matches.goalsHeading')}
           </h2>
           <button
@@ -1171,7 +1171,7 @@ export default function AdminMatchEdit() {
               }
               setShowGoalForm((v) => !v)
             }}
-            className="rounded-md border border-club-navy px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-club-navy hover:bg-club-navy/5 disabled:opacity-40"
+            className="rounded-md border border-club-navy px-3 py-1.5 text-xs font-semibold text-club-navy hover:bg-club-navy/5 disabled:opacity-40"
           >
             {showGoalForm ? t('common.cancel') : t('matches.addGoal')}
           </button>
@@ -1183,7 +1183,7 @@ export default function AdminMatchEdit() {
             className="mb-4 grid gap-3 rounded-lg border border-club-line bg-white p-4 md:grid-cols-3"
           >
             <div className="md:col-span-3">
-              <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+              <label className="mb-1 block text-xs font-medium text-club-muted">
                 {t('matches.form.goalSide')}
               </label>
               <div className="flex flex-wrap gap-4 text-sm">
@@ -1201,7 +1201,7 @@ export default function AdminMatchEdit() {
             {!goalIsOpponent ? (
               <>
                 <div>
-                  <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+                  <label className="mb-1 block text-xs font-medium text-club-muted">
                     {t('matches.form.scorer')}
                   </label>
                   <select
@@ -1225,7 +1225,7 @@ export default function AdminMatchEdit() {
                   )}
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+                  <label className="mb-1 block text-xs font-medium text-club-muted">
                     {t('matches.form.assistPlayer')}{t('common.optional')}
                   </label>
                   <select
@@ -1249,7 +1249,7 @@ export default function AdminMatchEdit() {
               </>
             ) : (
               <div className="md:col-span-2">
-                <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+                <label className="mb-1 block text-xs font-medium text-club-muted">
                   {t('matches.form.opponentScorerName')}{t('common.optional')}
                 </label>
                 <input
@@ -1262,7 +1262,7 @@ export default function AdminMatchEdit() {
               </div>
             )}
             <div>
-              <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+              <label className="mb-1 block text-xs font-medium text-club-muted">
                 {t('matches.form.goalMinute')}{t('common.optional')}
               </label>
               <input
@@ -1277,7 +1277,7 @@ export default function AdminMatchEdit() {
 
             <button
               type="submit"
-              className="rounded-md bg-club-navy px-4 py-2 text-sm font-semibold uppercase tracking-wide text-white hover:opacity-90 md:col-span-3 md:w-fit md:justify-self-end"
+              className="rounded-md bg-club-navy px-4 py-2 text-sm font-semibold text-white hover:opacity-90 md:col-span-3 md:w-fit md:justify-self-end"
             >
               {t('common.add')}
             </button>
@@ -1297,7 +1297,7 @@ export default function AdminMatchEdit() {
                       : goalScorerLabel(goal)}
                   </span>
                   {goal.is_opponent && (
-                    <span className="ml-1.5 rounded-full bg-club-bg px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-club-muted">
+                    <span className="ml-1.5 rounded-full bg-club-bg px-1.5 py-0.5 text-[9px] font-semibold text-club-muted">
                       {t('matches.goal.opponentBadge')}
                     </span>
                   )}
@@ -1342,7 +1342,7 @@ export default function AdminMatchEdit() {
 
       <section className="mt-8">
         <div className="mb-3 flex items-center justify-between">
-          <h2 className="font-display text-sm font-semibold uppercase tracking-wider text-club-navy">
+          <h2 className="font-display text-sm font-semibold text-club-navy">
             {t('matches.cardsHeading')}
           </h2>
           <button
@@ -1358,7 +1358,7 @@ export default function AdminMatchEdit() {
               }
               setShowCardForm((v) => !v)
             }}
-            className="rounded-md border border-club-navy px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-club-navy hover:bg-club-navy/5 disabled:opacity-40"
+            className="rounded-md border border-club-navy px-3 py-1.5 text-xs font-semibold text-club-navy hover:bg-club-navy/5 disabled:opacity-40"
           >
             {showCardForm ? t('common.cancel') : t('matches.addCard')}
           </button>
@@ -1370,7 +1370,7 @@ export default function AdminMatchEdit() {
             className="mb-4 grid gap-3 rounded-lg border border-club-line bg-white p-4 md:grid-cols-3"
           >
             <div className="md:col-span-3">
-              <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+              <label className="mb-1 block text-xs font-medium text-club-muted">
                 {t('matches.form.cardSide')}
               </label>
               <div className="flex flex-wrap gap-4 text-sm">
@@ -1386,7 +1386,7 @@ export default function AdminMatchEdit() {
             </div>
             {cardIsOpponent ? (
               <div>
-                <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+                <label className="mb-1 block text-xs font-medium text-club-muted">
                   {t('matches.form.opponentPlayerName')}{t('common.optional')}
                 </label>
                 <input
@@ -1399,7 +1399,7 @@ export default function AdminMatchEdit() {
               </div>
             ) : (
             <div>
-              <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+              <label className="mb-1 block text-xs font-medium text-club-muted">
                 {t('matches.form.selectPlayer')}
               </label>
               <select
@@ -1419,7 +1419,7 @@ export default function AdminMatchEdit() {
             </div>
             )}
             <div>
-              <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+              <label className="mb-1 block text-xs font-medium text-club-muted">
                 {t('matches.form.cardType')}
               </label>
               <select
@@ -1432,7 +1432,7 @@ export default function AdminMatchEdit() {
               </select>
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+              <label className="mb-1 block text-xs font-medium text-club-muted">
                 {t('matches.form.cardMinute')}{t('common.optional')}
               </label>
               <input
@@ -1447,7 +1447,7 @@ export default function AdminMatchEdit() {
 
             <button
               type="submit"
-              className="rounded-md bg-club-navy px-4 py-2 text-sm font-semibold uppercase tracking-wide text-white hover:opacity-90 md:col-span-3 md:w-fit md:justify-self-end"
+              className="rounded-md bg-club-navy px-4 py-2 text-sm font-semibold text-white hover:opacity-90 md:col-span-3 md:w-fit md:justify-self-end"
             >
               {t('common.add')}
             </button>
@@ -1464,7 +1464,7 @@ export default function AdminMatchEdit() {
                   <span>{card.card_type === 'yellow' ? '🟨' : '🟥'}</span>
                   <span className="font-medium">{cardPlayerLabel(card)}</span>
                   {card.is_opponent && (
-                    <span className="rounded-full bg-club-bg px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-club-muted">
+                    <span className="rounded-full bg-club-bg px-1.5 py-0.5 text-[9px] font-semibold text-club-muted">
                       {t('matches.goal.opponentBadge')}
                     </span>
                   )}
@@ -1505,7 +1505,7 @@ export default function AdminMatchEdit() {
 
       <section className="mt-8">
         <div className="mb-3 flex items-center justify-between">
-          <h2 className="font-display text-sm font-semibold uppercase tracking-wider text-club-navy">
+          <h2 className="font-display text-sm font-semibold text-club-navy">
             {t('matches.substitutionsHeading')}
           </h2>
           <button
@@ -1520,7 +1520,7 @@ export default function AdminMatchEdit() {
               setShowSubForm((v) => !v)
             }}
             disabled={!showSubForm && stats.length < 2}
-            className="rounded-md border border-club-navy px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-club-navy hover:bg-club-navy/5 disabled:opacity-40"
+            className="rounded-md border border-club-navy px-3 py-1.5 text-xs font-semibold text-club-navy hover:bg-club-navy/5 disabled:opacity-40"
           >
             {showSubForm ? t('common.cancel') : t('matches.addSubstitution')}
           </button>
@@ -1532,7 +1532,7 @@ export default function AdminMatchEdit() {
             className="mb-4 grid gap-3 rounded-lg border border-club-line bg-white p-4 md:grid-cols-3"
           >
             <div>
-              <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+              <label className="mb-1 block text-xs font-medium text-club-muted">
                 {t('matches.form.playerOff')}
               </label>
               <select
@@ -1550,7 +1550,7 @@ export default function AdminMatchEdit() {
               </select>
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+              <label className="mb-1 block text-xs font-medium text-club-muted">
                 {t('matches.form.playerOn')}
               </label>
               <select
@@ -1568,7 +1568,7 @@ export default function AdminMatchEdit() {
               </select>
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+              <label className="mb-1 block text-xs font-medium text-club-muted">
                 {t('matches.form.subMinute')}
               </label>
               <input
@@ -1584,7 +1584,7 @@ export default function AdminMatchEdit() {
 
             <button
               type="submit"
-              className="rounded-md bg-club-navy px-4 py-2 text-sm font-semibold uppercase tracking-wide text-white hover:opacity-90 md:col-span-3 md:w-fit md:justify-self-end"
+              className="rounded-md bg-club-navy px-4 py-2 text-sm font-semibold text-white hover:opacity-90 md:col-span-3 md:w-fit md:justify-self-end"
             >
               {t('common.add')}
             </button>

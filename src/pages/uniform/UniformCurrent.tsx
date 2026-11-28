@@ -58,7 +58,7 @@ export default function UniformCurrent() {
             if (!uniform) return null
             return (
               <div key={kitType} className="rounded-lg border border-club-line bg-white p-4 shadow-sm">
-                <div className="mb-2 inline-block rounded-full bg-club-navy px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white">
+                <div className="mb-2 inline-block rounded-full bg-club-navy px-2.5 py-1 text-[10px] font-bold text-white">
                   {kitTypeLabels[kitType]}
                 </div>
                 <img

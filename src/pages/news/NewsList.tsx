@@ -36,25 +36,25 @@ export default function NewsList() {
       ) : articles.length === 0 ? (
         <p className="text-sm text-club-muted">{t('news.empty')}</p>
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
           {articles.map((article) => (
             <Link
               key={article.id}
               to={`/news/${article.slug}`}
-              className="overflow-hidden rounded-lg border border-club-line bg-white transition-all hover:-translate-y-0.5 hover:border-club-gold hover:shadow-lg"
+              className="group block border-b-[3px] border-transparent pb-3 transition-colors hover:border-club-gold"
             >
               {article.cover_image_url ? (
-                <img src={article.cover_image_url} alt="" className="h-40 w-full object-cover" />
+                <img src={article.cover_image_url} alt="" className="aspect-[16/10] w-full rounded-sm object-cover" />
               ) : (
-                <div className="h-40 w-full bg-club-navy" />
+                <div className="aspect-[16/10] w-full rounded-sm bg-club-navy" />
               )}
-              <div className="p-4">
+              <div className="pt-3">
                 {article.category && (
-                  <div className="mb-1 text-[10px] font-bold uppercase tracking-wider text-club-gold">
+                  <div className="mb-1 text-[10px] font-bold text-club-gold">
                     {article.category}
                   </div>
                 )}
-                <div className="font-display text-sm font-bold text-club-navy">{article.title}</div>
+                <div className="font-display text-xl font-extrabold leading-snug text-club-navy group-hover:underline">{article.title}</div>
                 <div className="mt-1 text-xs text-club-muted">
                   {new Date(article.published_at!).toLocaleDateString()}
                 </div>

@@ -490,7 +490,7 @@ export default function AdminPlayerEdit() {
           <button
             type="button"
             onClick={() => setConfirmingDelete(true)}
-            className="shrink-0 rounded-md border border-club-line px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-club-muted hover:border-red-300 hover:text-red-600"
+            className="shrink-0 rounded-md border border-club-line px-3 py-1.5 text-xs font-semibold text-club-muted hover:border-red-300 hover:text-red-600"
           >
             {t('common.delete')}
           </button>
@@ -498,12 +498,12 @@ export default function AdminPlayerEdit() {
       </div>
 
       <section className="mb-8">
-        <h2 className="mb-3 font-display text-sm font-semibold uppercase tracking-wider text-club-navy">
+        <h2 className="mb-3 font-display text-sm font-semibold text-club-navy">
           {t('players.profileHeading')}
         </h2>
         <form onSubmit={handleSaveProfile} className="grid max-w-xl gap-3 md:grid-cols-2">
           <div className="md:col-span-2">
-            <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+            <label className="mb-1 block text-xs font-medium text-club-muted">
               {t('players.form.fullNameShort')}
             </label>
             <input
@@ -515,7 +515,7 @@ export default function AdminPlayerEdit() {
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+            <label className="mb-1 block text-xs font-medium text-club-muted">
               {t('players.form.givenNameEn')}
             </label>
             <input
@@ -527,7 +527,7 @@ export default function AdminPlayerEdit() {
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+            <label className="mb-1 block text-xs font-medium text-club-muted">
               {t('players.form.familyNameEn')}
             </label>
             <input
@@ -539,7 +539,7 @@ export default function AdminPlayerEdit() {
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+            <label className="mb-1 block text-xs font-medium text-club-muted">
               {t('players.form.nationality')}
             </label>
             <input
@@ -550,7 +550,7 @@ export default function AdminPlayerEdit() {
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+            <label className="mb-1 block text-xs font-medium text-club-muted">
               {t('players.form.age')}
             </label>
             <input
@@ -561,7 +561,7 @@ export default function AdminPlayerEdit() {
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+            <label className="mb-1 block text-xs font-medium text-club-muted">
               {t('players.form.heightCmParen')}
             </label>
             <input
@@ -572,7 +572,7 @@ export default function AdminPlayerEdit() {
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+            <label className="mb-1 block text-xs font-medium text-club-muted">
               {t('players.form.weightKgParen')}
             </label>
             <input
@@ -584,7 +584,7 @@ export default function AdminPlayerEdit() {
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+            <label className="mb-1 block text-xs font-medium text-club-muted">
               {t('players.form.preferredFoot')}
             </label>
             <select
@@ -599,7 +599,7 @@ export default function AdminPlayerEdit() {
             </select>
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+            <label className="mb-1 block text-xs font-medium text-club-muted">
               {t('players.form.joinedYear')}{t('common.optional')}
             </label>
             <input
@@ -612,7 +612,7 @@ export default function AdminPlayerEdit() {
             <p className="mt-1 text-xs text-club-muted">{t('players.form.joinedYearHint')}</p>
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+            <label className="mb-1 block text-xs font-medium text-club-muted">
               {t('players.form.promotedYear')}{t('common.optional')}
             </label>
             <input
@@ -625,7 +625,7 @@ export default function AdminPlayerEdit() {
             <p className="mt-1 text-xs text-club-muted">{t('players.form.promotedYearHint')}</p>
           </div>
           <div className="md:col-span-2">
-            <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+            <label className="mb-1 block text-xs font-medium text-club-muted">
               {t('players.form.photoUrl')}{t('common.optional')}
             </label>
             <div className="flex items-center gap-3">
@@ -639,7 +639,7 @@ export default function AdminPlayerEdit() {
                 placeholder="https://..."
                 className="min-w-0 flex-1 rounded-md border border-club-line px-3 py-2 text-sm focus:border-club-navy focus:outline-none"
               />
-              <label className="shrink-0 cursor-pointer rounded-md border border-club-navy px-3 py-2 text-xs font-semibold uppercase tracking-wide text-club-navy hover:bg-club-navy/5">
+              <label className="shrink-0 cursor-pointer rounded-md border border-club-navy px-3 py-2 text-xs font-semibold text-club-navy hover:bg-club-navy/5">
                 {uploadingPhoto ? t('uniforms.uploading') : t('players.form.uploadPhoto')}
                 <input
                   type="file"
@@ -661,7 +661,7 @@ export default function AdminPlayerEdit() {
           <button
             type="submit"
             disabled={saving}
-            className="rounded-md bg-club-navy px-4 py-2 text-sm font-semibold uppercase tracking-wide text-white hover:opacity-90 disabled:opacity-50 md:col-span-2 md:w-fit md:justify-self-end"
+            className="rounded-md bg-club-navy px-4 py-2 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-50 md:col-span-2 md:w-fit md:justify-self-end"
           >
             {t('common.save')}
           </button>
@@ -671,7 +671,7 @@ export default function AdminPlayerEdit() {
       <section>
         <div className="mb-3 flex items-center justify-between">
           <div>
-            <h2 className="font-display text-sm font-semibold uppercase tracking-wider text-club-navy">
+            <h2 className="font-display text-sm font-semibold text-club-navy">
               {t('players.membershipHeading')}
             </h2>
             {years !== null && <p className="text-xs text-club-muted">{t('players.yearsAtClub', { years })}</p>}
@@ -679,7 +679,7 @@ export default function AdminPlayerEdit() {
           <button
             type="button"
             onClick={() => setShowMembershipForm((v) => !v)}
-            className="rounded-md border border-club-navy px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-club-navy hover:bg-club-navy/5"
+            className="rounded-md border border-club-navy px-3 py-1.5 text-xs font-semibold text-club-navy hover:bg-club-navy/5"
           >
             {showMembershipForm ? t('common.cancel') : t('players.addToSeason')}
           </button>
@@ -691,7 +691,7 @@ export default function AdminPlayerEdit() {
             className="mb-4 grid gap-3 rounded-lg border border-club-line bg-white p-4 md:grid-cols-3"
           >
             <div>
-              <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+              <label className="mb-1 block text-xs font-medium text-club-muted">
                 {t('players.form.season')}
               </label>
               <select
@@ -709,7 +709,7 @@ export default function AdminPlayerEdit() {
               </select>
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+              <label className="mb-1 block text-xs font-medium text-club-muted">
                 {t('players.form.squadNumber')}
               </label>
               <input
@@ -720,7 +720,7 @@ export default function AdminPlayerEdit() {
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+              <label className="mb-1 block text-xs font-medium text-club-muted">
                 {t('players.form.status')}
               </label>
               <select
@@ -736,7 +736,7 @@ export default function AdminPlayerEdit() {
               </select>
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+              <label className="mb-1 block text-xs font-medium text-club-muted">
                 {t('players.form.positionMain')}
               </label>
               <input
@@ -748,7 +748,7 @@ export default function AdminPlayerEdit() {
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+              <label className="mb-1 block text-xs font-medium text-club-muted">
                 {t('players.form.positionSub')}{t('common.optional')}
               </label>
               <input
@@ -759,7 +759,7 @@ export default function AdminPlayerEdit() {
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+              <label className="mb-1 block text-xs font-medium text-club-muted">
                 {t('players.form.overall')}
               </label>
               <input
@@ -770,7 +770,7 @@ export default function AdminPlayerEdit() {
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+              <label className="mb-1 block text-xs font-medium text-club-muted">
                 {t('players.form.potential')}
               </label>
               <input
@@ -781,7 +781,7 @@ export default function AdminPlayerEdit() {
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+              <label className="mb-1 block text-xs font-medium text-club-muted">
                 {t('players.form.contractEndDate')}{t('common.optional')}
               </label>
               <input
@@ -793,7 +793,7 @@ export default function AdminPlayerEdit() {
             </div>
 
             <div className="md:col-span-3 border-t border-club-line pt-3">
-              <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+              <label className="mb-1 block text-xs font-medium text-club-muted">
                 {t('players.form.previousAffiliation')}
               </label>
               <div className="flex flex-wrap gap-4 text-sm">
@@ -838,7 +838,7 @@ export default function AdminPlayerEdit() {
 
             <button
               type="submit"
-              className="rounded-md bg-club-navy px-4 py-2 text-sm font-semibold uppercase tracking-wide text-white hover:opacity-90 md:col-span-3 md:w-fit md:justify-self-end"
+              className="rounded-md bg-club-navy px-4 py-2 text-sm font-semibold text-white hover:opacity-90 md:col-span-3 md:w-fit md:justify-self-end"
             >
               {t('common.add')}
             </button>
@@ -865,7 +865,7 @@ export default function AdminPlayerEdit() {
                         {[membership.position_main, membership.position_sub].filter(Boolean).join(' / ')}
                       </span>
                     )}
-                    <span className="rounded-full bg-club-bg px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-club-muted">
+                    <span className="rounded-full bg-club-bg px-2 py-0.5 text-[10px] font-semibold text-club-muted">
                       {statusLabels[membership.status]}
                     </span>
                   </div>
@@ -962,7 +962,7 @@ export default function AdminPlayerEdit() {
               {departingMembershipId === membership.id && (
                 <div className="grid gap-3 border-t border-club-line bg-club-bg px-4 py-3 md:grid-cols-4">
                   <div>
-                    <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+                    <label className="mb-1 block text-xs font-medium text-club-muted">
                       {t('players.form.transferDate')}
                     </label>
                     <input
@@ -973,7 +973,7 @@ export default function AdminPlayerEdit() {
                     />
                   </div>
                   <div>
-                    <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+                    <label className="mb-1 block text-xs font-medium text-club-muted">
                       {t('players.form.transferType')}
                     </label>
                     <select
@@ -989,7 +989,7 @@ export default function AdminPlayerEdit() {
                     </select>
                   </div>
                   <div>
-                    <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+                    <label className="mb-1 block text-xs font-medium text-club-muted">
                       {t('players.form.toClub')}{t('common.optional')}
                     </label>
                     <input
@@ -1000,7 +1000,7 @@ export default function AdminPlayerEdit() {
                     />
                   </div>
                   <div>
-                    <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+                    <label className="mb-1 block text-xs font-medium text-club-muted">
                       {t('players.form.fee')}{t('common.optional')}
                     </label>
                     <input
@@ -1018,7 +1018,7 @@ export default function AdminPlayerEdit() {
                     <button
                       type="button"
                       onClick={() => handleProcessDeparture(membership.id)}
-                      className="rounded-md bg-club-navy px-4 py-2 text-xs font-semibold uppercase tracking-wide text-white hover:opacity-90"
+                      className="rounded-md bg-club-navy px-4 py-2 text-xs font-semibold text-white hover:opacity-90"
                     >
                       {t('players.departure.confirm')}
                     </button>
@@ -1040,13 +1040,13 @@ export default function AdminPlayerEdit() {
 
       <section className="mt-8">
         <div className="mb-3 flex items-center justify-between">
-          <h2 className="font-display text-sm font-semibold uppercase tracking-wider text-club-navy">
+          <h2 className="font-display text-sm font-semibold text-club-navy">
             {t('players.transferHistory')}
           </h2>
           <button
             type="button"
             onClick={() => setShowTransferForm((v) => !v)}
-            className="rounded-md border border-club-navy px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-club-navy hover:bg-club-navy/5"
+            className="rounded-md border border-club-navy px-3 py-1.5 text-xs font-semibold text-club-navy hover:bg-club-navy/5"
           >
             {showTransferForm ? t('common.cancel') : t('players.addTransfer')}
           </button>
@@ -1058,7 +1058,7 @@ export default function AdminPlayerEdit() {
             className="mb-4 grid gap-3 rounded-lg border border-club-line bg-white p-4 md:grid-cols-3"
           >
             <div>
-              <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+              <label className="mb-1 block text-xs font-medium text-club-muted">
                 {t('players.form.transferDate')}
               </label>
               <input
@@ -1070,7 +1070,7 @@ export default function AdminPlayerEdit() {
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+              <label className="mb-1 block text-xs font-medium text-club-muted">
                 {t('players.form.transferType')}
               </label>
               <select
@@ -1086,7 +1086,7 @@ export default function AdminPlayerEdit() {
               </select>
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+              <label className="mb-1 block text-xs font-medium text-club-muted">
                 {t('players.form.fromClub')}{t('common.optional')}
               </label>
               <input
@@ -1097,7 +1097,7 @@ export default function AdminPlayerEdit() {
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+              <label className="mb-1 block text-xs font-medium text-club-muted">
                 {t('players.form.toClub')}{t('common.optional')}
               </label>
               <input
@@ -1108,7 +1108,7 @@ export default function AdminPlayerEdit() {
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+              <label className="mb-1 block text-xs font-medium text-club-muted">
                 {t('players.form.fee')}{t('common.optional')}
               </label>
               <input
@@ -1123,7 +1123,7 @@ export default function AdminPlayerEdit() {
 
             <button
               type="submit"
-              className="rounded-md bg-club-navy px-4 py-2 text-sm font-semibold uppercase tracking-wide text-white hover:opacity-90 md:col-span-3 md:w-fit md:justify-self-end"
+              className="rounded-md bg-club-navy px-4 py-2 text-sm font-semibold text-white hover:opacity-90 md:col-span-3 md:w-fit md:justify-self-end"
             >
               {t('common.add')}
             </button>
@@ -1138,7 +1138,7 @@ export default function AdminPlayerEdit() {
               editingTransferId === transfer.id ? (
                 <div key={transfer.id} className="grid gap-3 px-4 py-3 md:grid-cols-3">
                   <div>
-                    <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+                    <label className="mb-1 block text-xs font-medium text-club-muted">
                       {t('players.form.transferDate')}
                     </label>
                     <input
@@ -1149,7 +1149,7 @@ export default function AdminPlayerEdit() {
                     />
                   </div>
                   <div>
-                    <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+                    <label className="mb-1 block text-xs font-medium text-club-muted">
                       {t('players.form.transferType')}
                     </label>
                     <select
@@ -1165,7 +1165,7 @@ export default function AdminPlayerEdit() {
                     </select>
                   </div>
                   <div>
-                    <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+                    <label className="mb-1 block text-xs font-medium text-club-muted">
                       {t('players.form.fromClub')}{t('common.optional')}
                     </label>
                     <input
@@ -1176,7 +1176,7 @@ export default function AdminPlayerEdit() {
                     />
                   </div>
                   <div>
-                    <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+                    <label className="mb-1 block text-xs font-medium text-club-muted">
                       {t('players.form.toClub')}{t('common.optional')}
                     </label>
                     <input
@@ -1187,7 +1187,7 @@ export default function AdminPlayerEdit() {
                     />
                   </div>
                   <div>
-                    <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+                    <label className="mb-1 block text-xs font-medium text-club-muted">
                       {t('players.form.fee')}{t('common.optional')}
                     </label>
                     <input

@@ -5,7 +5,7 @@ import { getNavItems } from './navItems'
 
 function topLevelClasses({ isActive }: { isActive: boolean }) {
   return [
-    'border-b-2 py-1 font-display text-sm font-semibold uppercase tracking-wider transition-colors',
+    'border-b-[3px] py-1 font-display text-lg font-bold transition-colors',
     isActive ? 'border-club-gold text-club-navy' : 'border-transparent text-club-ink hover:text-club-navy',
   ].join(' ')
 }
@@ -13,7 +13,7 @@ function topLevelClasses({ isActive }: { isActive: boolean }) {
 function childLinkClasses({ isActive }: { isActive: boolean }) {
   return [
     'block whitespace-nowrap px-4 py-2 text-sm transition-colors',
-    isActive ? 'bg-club-navy/10 font-medium text-club-navy' : 'text-club-ink hover:bg-club-bg',
+    isActive ? 'bg-club-bg font-semibold text-club-navy' : 'text-club-ink hover:bg-club-bg',
   ].join(' ')
 }
 
@@ -36,7 +36,7 @@ export default function DesktopNav() {
   }, [openLabel])
 
   return (
-    <nav ref={navRef} className="hidden items-center gap-7 md:flex">
+    <nav ref={navRef} className="hidden items-center gap-8 md:flex">
       {navItems.map((item, index) => {
         if (!item.children) {
           return (
@@ -57,7 +57,7 @@ export default function DesktopNav() {
               onClick={() => setOpenLabel(isOpen ? null : item.label)}
               aria-expanded={isOpen}
               className={[
-                'flex items-center gap-1 border-b-2 py-1 font-display text-sm font-semibold uppercase tracking-wider transition-colors',
+                'flex items-center gap-1 border-b-[3px] py-1 font-display text-lg font-bold transition-colors',
                 isGroupActive ? 'border-club-gold text-club-navy' : 'border-transparent text-club-ink hover:text-club-navy',
               ].join(' ')}
             >
@@ -68,7 +68,7 @@ export default function DesktopNav() {
             </button>
             {isOpen && (
               <div
-                className={`absolute top-full z-30 mt-3 min-w-44 rounded-md border border-club-line bg-white py-1.5 shadow-lg ${alignRight ? 'right-0' : 'left-0'}`}
+                className={`absolute top-full z-30 mt-3 min-w-48 rounded-md border-t-2 border-club-navy bg-white py-1 shadow-xl ring-1 ring-club-line ${alignRight ? 'right-0' : 'left-0'}`}
               >
                 {item.children.map((child) => (
                   <NavLink

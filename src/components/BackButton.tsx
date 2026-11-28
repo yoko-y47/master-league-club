@@ -9,7 +9,7 @@ export default function BackButton() {
     <button
       type="button"
       onClick={() => navigate(-1)}
-      className="mb-4 text-xs font-semibold uppercase tracking-wider text-club-muted hover:text-club-navy"
+      className="mb-4 text-xs font-semibold text-club-muted hover:text-club-navy"
     >
       {t('common.back')}
     </button>

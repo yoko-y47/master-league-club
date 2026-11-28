@@ -4,13 +4,11 @@ import HomeNextMatch from '@/components/home/HomeNextMatch'
 import HomeLatestResult from '@/components/home/HomeLatestResult'
 import HomeLatestNews from '@/components/home/HomeLatestNews'
 import HomeQuickLinks from '@/components/home/HomeQuickLinks'
-import HomeTile from '@/components/home/HomeTile'
 import HomeSquad from '@/components/home/HomeSquad'
 import HomeLatestMatches from '@/components/home/HomeLatestMatches'
 import HomeUpcomingMatches from '@/components/home/HomeUpcomingMatches'
 import HomeClub from '@/components/home/HomeClub'
 import { useClub } from '@/lib/ClubContext'
-import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { supabase } from '@/lib/supabaseClient'
 import type { Match } from '@/lib/matches'
 import type { News } from '@/lib/news'
@@ -21,7 +19,6 @@ type SquadRow = SquadMembership & { players: Player }
 
 export default function Dashboard() {
   const { club } = useClub()
-  const { t } = useLanguage()
   const [newsArticles, setNewsArticles] = useState<News[]>([])
   const [nextMatch, setNextMatch] = useState<MatchRow | null>(null)
   const [latestResult, setLatestResult] = useState<MatchRow | null>(null)
@@ -127,25 +124,28 @@ export default function Dashboard() {
 
   return (
     <div>
-      <section className="mx-auto grid max-w-7xl grid-cols-2 gap-3 px-4 pt-4 md:grid-cols-3 md:grid-rows-2 md:px-8">
-        <div className="col-span-2 overflow-hidden rounded-md md:row-span-2">
-          <HomeHero clubName={club.name} slides={slides} />
-        </div>
-        <HomeTile to="/players" label={t('home.theSquad')} className="rounded-md" />
-        <HomeTile to="/club" label={t('footer.club')} className="rounded-md" />
+      <section className="mx-auto grid max-w-7xl gap-6 px-4 pt-6 md:grid-cols-[1fr_300px] md:px-8">
+        <HomeHero clubName={club.name} slides={slides} />
+        <HomeQuickLinks />
       </section>
 
-      <div className="mt-4">
-        <HomeNextMatch clubName={club.name} match={nextMatch} />
-        <HomeLatestResult clubName={club.name} match={latestResult} />
-      </div>
+      {(nextMatch || latestResult) && (
+        <section className="mt-8 bg-club-navy text-white md:mt-10">
+          <div className="mx-auto grid max-w-7xl md:grid-cols-2 md:divide-x md:divide-white/15 [&>div:nth-child(2)]:border-t [&>div:nth-child(2)]:border-white/15 md:[&>div:nth-child(2)]:border-t-0">
+            <HomeNextMatch clubName={club.name} match={nextMatch} />
+            <HomeLatestResult clubName={club.name} match={latestResult} />
+          </div>
+        </section>
+      )}
+
       <HomeLatestNews articles={newsArticles} />
-      <HomeQuickLinks />
 
       <div className="mx-auto max-w-7xl px-4 pt-2 md:px-8">
         <HomeSquad rows={squad} />
-        <HomeUpcomingMatches matches={upcomingMatches} />
-        <HomeLatestMatches clubName={club.name} matches={latestMatches} />
+        <div className="grid gap-x-10 md:grid-cols-2">
+          <HomeUpcomingMatches matches={upcomingMatches} />
+          <HomeLatestMatches clubName={club.name} matches={latestMatches} />
+        </div>
         <HomeClub club={club} />
       </div>
     </div>

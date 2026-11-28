@@ -69,24 +69,24 @@ export default function Layout() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <header className="sticky top-0 z-30 border-b-[3px] border-club-gold bg-white shadow-sm">
-        <div className="mx-auto flex h-20 max-w-7xl items-stretch justify-between">
+      <header className="sticky top-0 z-30 border-b border-club-line bg-white">
+        <div className="mx-auto flex h-16 max-w-7xl items-stretch justify-between md:h-[72px]">
           <Link
             to="/"
             onClick={() => setMenuOpen(false)}
-            className="flex shrink-0 items-center gap-3 bg-club-navy px-5 md:px-7"
+            className="flex shrink-0 items-center gap-3 px-4 md:px-8"
           >
             <ClubCrest size="md" alt={club ? `${club.name} crest` : 'Club crest'} />
-            <div className="hidden leading-tight md:block">
-              <div className="font-display text-lg font-bold uppercase tracking-wide text-white">{club?.name}</div>
-              <div className="text-[10px] uppercase tracking-[0.3em] text-white/60">{t('layout.tagline')}</div>
+            <div className="hidden leading-none md:block">
+              <div className="font-display text-2xl font-black text-club-navy">{club?.name}</div>
+              <div className="mt-1 text-[11px] text-club-muted">{t('layout.tagline')}</div>
             </div>
           </Link>
 
-          <div className="flex flex-1 items-center justify-end gap-5 px-4 md:px-8">
+          <div className="flex flex-1 items-center justify-end gap-5 px-2 md:px-8">
             <DesktopNav />
 
-            <div className="hidden h-6 w-px bg-club-line md:block" />
+            <div className="hidden h-5 w-px bg-club-line md:block" />
 
             <LanguageToggle className="hidden !border-club-line md:flex [&_button]:text-club-muted [&_button[aria-pressed=true]]:bg-club-navy [&_button[aria-pressed=true]]:text-white" />
 
@@ -94,7 +94,7 @@ export default function Layout() {
 
             <Link
               to="/admin"
-              className="hidden text-xs font-semibold uppercase tracking-wider text-club-muted transition-colors hover:text-club-navy md:inline"
+              className="hidden text-xs font-semibold text-club-muted transition-colors hover:text-club-navy md:inline"
             >
               {t('layout.admin')}
             </Link>
@@ -102,7 +102,7 @@ export default function Layout() {
             <button
               type="button"
               onClick={() => supabase.auth.signOut()}
-              className="hidden text-xs font-semibold uppercase tracking-wider text-club-muted transition-colors hover:text-club-navy md:inline"
+              className="hidden text-xs font-semibold text-club-muted transition-colors hover:text-club-navy md:inline"
             >
               {t('layout.signOut')}
             </button>
@@ -113,7 +113,7 @@ export default function Layout() {
                   key={item.to}
                   to={item.to}
                   onClick={() => setMenuOpen(false)}
-                  className="flex w-14 flex-col items-center gap-0.5 border-l border-club-line py-2 text-club-navy first:border-l-0"
+                  className="flex w-12 flex-col items-center gap-0.5 py-2 text-club-navy"
                 >
                   <QuickIcon name={item.icon} />
                   <span className="text-[10px] font-medium leading-tight text-club-ink">{item.label}</span>
@@ -124,10 +124,10 @@ export default function Layout() {
                 onClick={() => setMenuOpen((v) => !v)}
                 aria-expanded={menuOpen}
                 aria-label={t('layout.menuAria')}
-                className="ml-1 flex w-14 flex-col items-center gap-0.5 py-2 text-club-navy"
+                className="flex w-12 flex-col items-center gap-0.5 py-2 text-club-navy"
               >
                 <MenuIcon open={menuOpen} />
-                <span className="font-display text-[10px] font-bold uppercase tracking-wider">
+                <span className="text-[10px] font-medium leading-tight text-club-ink">
                   {menuOpen ? t('layout.menuClose') : t('layout.menu')}
                 </span>
               </button>
@@ -146,14 +146,14 @@ export default function Layout() {
               <Link
                 to="/admin"
                 onClick={() => setMenuOpen(false)}
-                className="block w-full px-4 py-3 text-left font-display text-sm font-semibold uppercase tracking-wider text-club-muted"
+                className="block w-full px-4 py-3 text-left font-display text-base font-bold text-club-muted"
               >
                 {t('layout.admin')}
               </Link>
               <button
                 type="button"
                 onClick={() => supabase.auth.signOut()}
-                className="block w-full px-4 py-3 text-left font-display text-sm font-semibold uppercase tracking-wider text-club-muted"
+                className="block w-full px-4 py-3 text-left font-display text-base font-bold text-club-muted"
               >
                 {t('layout.signOut')}
               </button>

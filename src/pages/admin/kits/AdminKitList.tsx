@@ -200,7 +200,7 @@ export default function AdminKitList() {
   }
 
   const input = 'w-full rounded-md border border-club-line bg-white px-3 py-2 text-sm'
-  const label = 'mb-1 block text-xs font-semibold uppercase tracking-wide text-club-muted'
+  const label = 'mb-1 block text-xs font-semibold text-club-muted'
   const uniformChoices = uniforms.filter((u) => !form?.seasonId || u.season_id === form.seasonId)
 
   return (
@@ -214,7 +214,7 @@ export default function AdminKitList() {
           type="button"
           onClick={() => openForm()}
           disabled={loading || !!error}
-          className="mb-6 rounded-md bg-club-navy px-4 py-2 text-xs font-semibold uppercase tracking-wide text-white hover:opacity-90 disabled:opacity-50"
+          className="mb-6 rounded-md bg-club-navy px-4 py-2 text-xs font-semibold text-white hover:opacity-90 disabled:opacity-50"
         >
           {t('kits.add')}
         </button>
@@ -222,7 +222,7 @@ export default function AdminKitList() {
 
       {form && (
         <form onSubmit={handleSubmit} className="mb-8 space-y-4 rounded-lg border border-club-line bg-white p-5" noValidate>
-          <h2 className="font-display text-sm font-semibold uppercase tracking-wider text-club-navy">
+          <h2 className="font-display text-sm font-semibold text-club-navy">
             {form.id ? t('kits.editTitle') : t('kits.addTitle')}
           </h2>
           <div className="grid gap-4 sm:grid-cols-2">
@@ -263,7 +263,7 @@ export default function AdminKitList() {
                       }
                     }}
                   />
-                  <button type="button" onClick={addSeason} className="shrink-0 rounded-md border border-club-line px-3 text-xs font-semibold uppercase tracking-wide text-club-ink">
+                  <button type="button" onClick={addSeason} className="shrink-0 rounded-md border border-club-line px-3 text-xs font-semibold text-club-ink">
                     {t('common.add')}
                   </button>
                 </div>
@@ -333,10 +333,10 @@ export default function AdminKitList() {
           <p className="text-xs text-club-muted">{t('kits.form.hint')}</p>
           {formError && <p className="text-sm text-red-600">{formError}</p>}
           <div className="flex gap-2">
-            <button type="submit" disabled={saving} className="rounded-md bg-club-navy px-4 py-2 text-xs font-semibold uppercase tracking-wide text-white hover:opacity-90 disabled:opacity-50">
+            <button type="submit" disabled={saving} className="rounded-md bg-club-navy px-4 py-2 text-xs font-semibold text-white hover:opacity-90 disabled:opacity-50">
               {saving ? t('kits.saving') : t('common.save')}
             </button>
-            <button type="button" disabled={saving} onClick={() => setForm(null)} className="rounded-md border border-club-line px-4 py-2 text-xs font-semibold uppercase tracking-wide text-club-muted">
+            <button type="button" disabled={saving} onClick={() => setForm(null)} className="rounded-md border border-club-line px-4 py-2 text-xs font-semibold text-club-muted">
               {t('common.cancel')}
             </button>
           </div>
@@ -351,7 +351,7 @@ export default function AdminKitList() {
         <div className="overflow-x-auto rounded-lg border border-club-line bg-white">
           <table className="w-full min-w-[560px] text-sm">
             <thead>
-              <tr className="border-b border-club-line text-left text-xs uppercase tracking-wide text-club-muted">
+              <tr className="border-b border-club-line text-left text-xs text-club-muted">
                 <th className="p-3">{t('kits.col.texture')}</th>
                 <th className="p-3">{t('kits.col.name')}</th>
                 <th className="p-3">{t('kits.col.type')}</th>

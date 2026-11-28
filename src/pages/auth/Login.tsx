@@ -64,7 +64,7 @@ export default function Login() {
       <div className="w-full max-w-sm rounded-lg border border-club-line bg-white p-6 shadow-sm">
         <div className="mb-6 flex flex-col items-center gap-2 text-center">
           <ClubCrest size="lg" />
-          <h1 className="font-display text-lg font-semibold uppercase tracking-wide text-club-navy">
+          <h1 className="font-display text-lg font-semibold text-club-navy">
             {t('auth.appName')}
           </h1>
         </div>
@@ -92,7 +92,7 @@ export default function Login() {
 
         <form onSubmit={handleSubmit} className="space-y-3">
           <div>
-            <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+            <label className="mb-1 block text-xs font-medium text-club-muted">
               {t('auth.email')}
             </label>
             <input
@@ -105,7 +105,7 @@ export default function Login() {
           </div>
           {mode !== 'reset' && (
           <div>
-            <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+            <label className="mb-1 block text-xs font-medium text-club-muted">
               {t('auth.password')}
             </label>
             <input
@@ -126,7 +126,7 @@ export default function Login() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full rounded-md bg-club-navy py-2 text-sm font-semibold uppercase tracking-wide text-white transition-opacity hover:opacity-90 disabled:opacity-50"
+            className="w-full rounded-md bg-club-navy py-2 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-50"
           >
             {mode === 'sign-in' ? t('auth.signIn') : mode === 'reset' ? t('auth.resetSend') : t('common.create')}
           </button>

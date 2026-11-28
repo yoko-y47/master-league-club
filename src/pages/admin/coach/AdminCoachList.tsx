@@ -113,7 +113,7 @@ export default function AdminCoachList() {
             if (showForm) resetForm()
             setShowForm((v) => !v)
           }}
-          className="h-fit rounded-md bg-club-navy px-4 py-2 text-xs font-semibold uppercase tracking-wide text-white hover:opacity-90"
+          className="h-fit rounded-md bg-club-navy px-4 py-2 text-xs font-semibold text-white hover:opacity-90"
         >
           {showForm ? t('common.cancel') : t('coaches.newCoach')}
         </button>
@@ -125,7 +125,7 @@ export default function AdminCoachList() {
           className="mb-6 grid gap-3 rounded-lg border border-club-line bg-white p-4 md:grid-cols-2"
         >
           <div className="md:col-span-2">
-            <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+            <label className="mb-1 block text-xs font-medium text-club-muted">
               {t('coaches.form.fullName')}
             </label>
             <input
@@ -137,7 +137,7 @@ export default function AdminCoachList() {
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+            <label className="mb-1 block text-xs font-medium text-club-muted">
               {t('players.form.givenNameEn')}{t('common.optional')}
             </label>
             <input
@@ -149,7 +149,7 @@ export default function AdminCoachList() {
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+            <label className="mb-1 block text-xs font-medium text-club-muted">
               {t('players.form.familyNameEn')}{t('common.optional')}
             </label>
             <input
@@ -161,7 +161,7 @@ export default function AdminCoachList() {
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+            <label className="mb-1 block text-xs font-medium text-club-muted">
               {t('coaches.form.role')}
             </label>
             <input
@@ -174,7 +174,7 @@ export default function AdminCoachList() {
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+            <label className="mb-1 block text-xs font-medium text-club-muted">
               {t('coaches.form.nationality')}{t('common.optional')}
             </label>
             <input
@@ -185,7 +185,7 @@ export default function AdminCoachList() {
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+            <label className="mb-1 block text-xs font-medium text-club-muted">
               {t('coaches.form.startDate')}{t('common.optional')}
             </label>
             <input
@@ -196,7 +196,7 @@ export default function AdminCoachList() {
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+            <label className="mb-1 block text-xs font-medium text-club-muted">
               {t('coaches.form.endDate')}{t('common.optional')}
             </label>
             <input
@@ -208,7 +208,7 @@ export default function AdminCoachList() {
             <p className="mt-1 text-xs text-club-muted">{t('coaches.form.endDateHint')}</p>
           </div>
           <div className="md:col-span-2">
-            <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+            <label className="mb-1 block text-xs font-medium text-club-muted">
               {t('coaches.form.photoUrl')}{t('common.optional')}
             </label>
             <input
@@ -225,7 +225,7 @@ export default function AdminCoachList() {
           <button
             type="submit"
             disabled={submitting}
-            className="rounded-md bg-club-navy px-4 py-2 text-sm font-semibold uppercase tracking-wide text-white hover:opacity-90 disabled:opacity-50 md:col-span-2 md:w-fit md:justify-self-end"
+            className="rounded-md bg-club-navy px-4 py-2 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-50 md:col-span-2 md:w-fit md:justify-self-end"
           >
             {t('common.create')}
           </button>
@@ -244,7 +244,7 @@ export default function AdminCoachList() {
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="font-display text-sm font-semibold text-club-navy">{coach.full_name}</span>
                   {!coach.end_date && (
-                    <span className="rounded-full bg-green-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-green-700">
+                    <span className="rounded-full bg-green-100 px-2 py-0.5 text-[10px] font-semibold text-green-700">
                       {t('coaches.current')}
                     </span>
                   )}

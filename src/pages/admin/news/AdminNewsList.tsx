@@ -105,7 +105,7 @@ export default function AdminNewsList() {
             if (showForm) resetForm()
             setShowForm((v) => !v)
           }}
-          className="h-fit rounded-md bg-club-navy px-4 py-2 text-xs font-semibold uppercase tracking-wide text-white hover:opacity-90"
+          className="h-fit rounded-md bg-club-navy px-4 py-2 text-xs font-semibold text-white hover:opacity-90"
         >
           {showForm ? t('common.cancel') : t('news.newArticle')}
         </button>
@@ -117,7 +117,7 @@ export default function AdminNewsList() {
           className="mb-6 grid gap-3 rounded-lg border border-club-line bg-white p-4 md:grid-cols-2"
         >
           <div className="md:col-span-2">
-            <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+            <label className="mb-1 block text-xs font-medium text-club-muted">
               {t('news.form.title')}
             </label>
             <input
@@ -129,7 +129,7 @@ export default function AdminNewsList() {
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+            <label className="mb-1 block text-xs font-medium text-club-muted">
               {t('news.form.category')}{t('common.optional')}
             </label>
             <input
@@ -141,7 +141,7 @@ export default function AdminNewsList() {
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+            <label className="mb-1 block text-xs font-medium text-club-muted">
               {t('news.form.coverImageUrl')}{t('common.optional')}
             </label>
             <input
@@ -153,7 +153,7 @@ export default function AdminNewsList() {
             />
           </div>
           <div className="md:col-span-2">
-            <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+            <label className="mb-1 block text-xs font-medium text-club-muted">
               {t('news.form.body')}{t('common.optional')}
             </label>
             <textarea
@@ -170,7 +170,7 @@ export default function AdminNewsList() {
             </label>
             {publishNow && (
               <div className="mt-2 max-w-xs">
-                <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+                <label className="mb-1 block text-xs font-medium text-club-muted">
                   {t('news.form.publishedDate')}
                 </label>
                 <input
@@ -188,7 +188,7 @@ export default function AdminNewsList() {
           <button
             type="submit"
             disabled={submitting}
-            className="rounded-md bg-club-navy px-4 py-2 text-sm font-semibold uppercase tracking-wide text-white hover:opacity-90 disabled:opacity-50 md:col-span-2 md:w-fit md:justify-self-end"
+            className="rounded-md bg-club-navy px-4 py-2 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-50 md:col-span-2 md:w-fit md:justify-self-end"
           >
             {t('common.create')}
           </button>
@@ -207,7 +207,7 @@ export default function AdminNewsList() {
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="font-display text-sm font-semibold text-club-navy">{article.title}</span>
                   <span
-                    className={`rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${
+                    className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
                       article.published_at ? 'bg-green-100 text-green-700' : 'bg-club-bg text-club-muted'
                     }`}
                   >

@@ -145,7 +145,7 @@ export default function AdminMatchList() {
             setShowForm((v) => !v)
           }}
           disabled={seasons.length === 0 || competitions.length === 0}
-          className="h-fit rounded-md bg-club-navy px-4 py-2 text-xs font-semibold uppercase tracking-wide text-white hover:opacity-90 disabled:opacity-40"
+          className="h-fit rounded-md bg-club-navy px-4 py-2 text-xs font-semibold text-white hover:opacity-90 disabled:opacity-40"
         >
           {showForm ? t('common.cancel') : t('matches.newMatch')}
         </button>
@@ -170,7 +170,7 @@ export default function AdminMatchList() {
           className="mb-6 grid gap-3 rounded-lg border border-club-line bg-white p-4 md:grid-cols-3"
         >
           <div>
-            <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+            <label className="mb-1 block text-xs font-medium text-club-muted">
               {t('matches.form.season')}
             </label>
             <select
@@ -188,7 +188,7 @@ export default function AdminMatchList() {
             </select>
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+            <label className="mb-1 block text-xs font-medium text-club-muted">
               {t('matches.form.competition')}
             </label>
             <select
@@ -206,7 +206,7 @@ export default function AdminMatchList() {
             </select>
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+            <label className="mb-1 block text-xs font-medium text-club-muted">
               {t('matches.form.matchDate')}
             </label>
             <input
@@ -218,7 +218,7 @@ export default function AdminMatchList() {
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+            <label className="mb-1 block text-xs font-medium text-club-muted">
               {t('matches.form.kickoffTime')}{t('common.optional')}
             </label>
             <input
@@ -229,7 +229,7 @@ export default function AdminMatchList() {
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+            <label className="mb-1 block text-xs font-medium text-club-muted">
               {t('matches.form.venue')}{t('common.optional')}
             </label>
             <input
@@ -240,7 +240,7 @@ export default function AdminMatchList() {
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+            <label className="mb-1 block text-xs font-medium text-club-muted">
               {t('matches.form.opponent')}
             </label>
             <input
@@ -252,7 +252,7 @@ export default function AdminMatchList() {
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+            <label className="mb-1 block text-xs font-medium text-club-muted">
               {t('matches.form.homeAway')}
             </label>
             <select
@@ -265,7 +265,7 @@ export default function AdminMatchList() {
             </select>
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+            <label className="mb-1 block text-xs font-medium text-club-muted">
               {t('matches.form.round')}{t('common.optional')}
             </label>
             <input
@@ -277,7 +277,7 @@ export default function AdminMatchList() {
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+            <label className="mb-1 block text-xs font-medium text-club-muted">
               {t('matches.form.homeScore')}{t('common.optional')}
             </label>
             <input
@@ -288,7 +288,7 @@ export default function AdminMatchList() {
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+            <label className="mb-1 block text-xs font-medium text-club-muted">
               {t('matches.form.awayScore')}{t('common.optional')}
             </label>
             <input
@@ -304,7 +304,7 @@ export default function AdminMatchList() {
           <button
             type="submit"
             disabled={submitting}
-            className="rounded-md bg-club-navy px-4 py-2 text-sm font-semibold uppercase tracking-wide text-white hover:opacity-90 disabled:opacity-50 md:col-span-3 md:w-fit md:justify-self-end"
+            className="rounded-md bg-club-navy px-4 py-2 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-50 md:col-span-3 md:w-fit md:justify-self-end"
           >
             {t('matches.form.createSubmit')}
           </button>
@@ -333,7 +333,7 @@ export default function AdminMatchList() {
                     <span className="font-display text-sm font-semibold text-club-navy">
                       vs {match.opponent_name}
                     </span>
-                    <span className="rounded-full bg-club-bg px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-club-muted">
+                    <span className="rounded-full bg-club-bg px-1.5 py-0.5 text-[9px] font-semibold text-club-muted">
                       {homeAwayLabels[match.home_away]}
                     </span>
                     <span className="text-xs text-club-muted">

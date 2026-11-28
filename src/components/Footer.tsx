@@ -10,11 +10,11 @@ export default function Footer() {
   const navItems = getNavItems(t)
 
   return (
-    <footer className="border-t-[3px] border-club-gold bg-club-navy text-white">
+    <footer className="bg-club-navy text-white">
       <div className="mx-auto max-w-7xl px-4 py-10 md:px-8 md:py-14">
         <Link to="/" className="flex items-center gap-3">
           <ClubCrest size="md" alt={club ? `${club.name} crest` : 'Club crest'} />
-          <span className="font-display text-2xl font-bold uppercase tracking-wide">{club?.name}</span>
+          <span className="font-display text-3xl font-black">{club?.name}</span>
         </Link>
         {(club?.stadium_name || club?.founded_year) && (
           <p className="mt-3 text-xs text-white/70">
@@ -28,14 +28,14 @@ export default function Footer() {
           {navItems.map((item) => (
             <div key={item.label}>
               {item.to ? (
-                <Link to={item.to} className="font-display text-sm font-bold uppercase tracking-wider hover:underline">
+                <Link to={item.to} className="font-display text-lg font-bold hover:underline">
                   {item.label}
                 </Link>
               ) : (
-                <div className="font-display text-sm font-bold uppercase tracking-wider">{item.label}</div>
+                <div className="font-display text-lg font-bold">{item.label}</div>
               )}
               {item.children && (
-                <ul className="mt-3 space-y-2 text-xs text-white/80">
+                <ul className="mt-3 space-y-2 border-t border-white/20 pt-3 text-sm text-white/80">
                   {item.children.map((child) => (
                     <li key={child.to}>
                       <Link to={child.to} className="hover:text-white hover:underline">

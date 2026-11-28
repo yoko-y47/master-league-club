@@ -66,7 +66,7 @@ export default function TransferList() {
               <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="font-display text-sm font-bold text-club-navy">{transfer.player_name}</span>
-                  <span className="rounded-full bg-club-gold/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-club-navy">
+                  <span className="rounded-full bg-club-gold/20 px-2 py-0.5 text-[10px] font-bold text-club-navy">
                     {transferTypeLabels[transfer.transfer_type]}
                   </span>
                 </div>

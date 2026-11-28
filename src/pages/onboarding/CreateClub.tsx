@@ -42,7 +42,7 @@ export default function CreateClub() {
       <div className="w-full max-w-sm rounded-lg border border-club-line bg-white p-6 shadow-sm">
         <div className="mb-6 flex flex-col items-center gap-2 text-center">
           <ClubCrest size="lg" />
-          <h1 className="font-display text-lg font-semibold uppercase tracking-wide text-club-navy">
+          <h1 className="font-display text-lg font-semibold text-club-navy">
             {t('onboarding.title')}
           </h1>
           <p className="text-sm text-club-muted">{t('onboarding.subtitle')}</p>
@@ -50,7 +50,7 @@ export default function CreateClub() {
 
         <form onSubmit={handleSubmit} className="space-y-3">
           <div>
-            <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+            <label className="mb-1 block text-xs font-medium text-club-muted">
               {t('onboarding.clubName')}
             </label>
             <input
@@ -62,7 +62,7 @@ export default function CreateClub() {
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+            <label className="mb-1 block text-xs font-medium text-club-muted">
               {t('onboarding.shortName')}{t('common.optional')}
             </label>
             <input
@@ -73,7 +73,7 @@ export default function CreateClub() {
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-club-muted">
+            <label className="mb-1 block text-xs font-medium text-club-muted">
               {t('onboarding.foundedYear')}{t('common.optional')}
             </label>
             <input
@@ -89,7 +89,7 @@ export default function CreateClub() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full rounded-md bg-club-navy py-2 text-sm font-semibold uppercase tracking-wide text-white transition-opacity hover:opacity-90 disabled:opacity-50"
+            className="w-full rounded-md bg-club-navy py-2 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-50"
           >
             {t('common.create')}
           </button>

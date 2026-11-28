@@ -65,18 +65,18 @@ export default function MatchList() {
       ) : matches.length === 0 ? (
         <p className="text-sm text-club-muted">{t('matches.emptyForSeason')}</p>
       ) : (
-        <div className="divide-y divide-club-line rounded-lg border border-club-line bg-white">
+        <div className="divide-y divide-club-line border-t border-club-line">
           {matches.map((match) => {
             const result = matchResult(match)
             return (
               <Link
                 key={match.id}
                 to={`/matches/${match.id}`}
-                className="flex items-center gap-3 px-4 py-3 hover:bg-club-bg"
+                className="flex items-center gap-4 px-1 py-3.5 hover:bg-white"
               >
                 {result ? (
                   <span
-                    className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold ${resultColors[result]}`}
+                    className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-sm text-xs font-black ${resultColors[result]}`}
                   >
                     {resultLabels[result]}
                   </span>
@@ -84,9 +84,9 @@ export default function MatchList() {
                   <span className="w-7 shrink-0" />
                 )}
                 <div className="min-w-0 flex-1">
-                  <div className="font-display text-sm font-bold text-club-navy">
+                  <div className="font-display text-xl font-extrabold leading-tight text-club-navy">
                     vs {match.opponent_name}{' '}
-                    <span className="rounded-full bg-club-bg px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-club-muted">
+                    <span className="rounded-full bg-club-bg px-1.5 py-0.5 text-[9px] font-semibold text-club-muted">
                       {homeAwayLabels[match.home_away]}
                     </span>
                   </div>
@@ -95,7 +95,7 @@ export default function MatchList() {
                     {match.round_label ? ` ・ ${match.round_label}` : ''}
                   </div>
                 </div>
-                <div className="shrink-0 font-display text-base font-black text-club-navy">
+                <div className="scoreboard-digit shrink-0 text-4xl text-club-navy">
                   {match.home_score !== null && match.away_score !== null
                     ? `${match.home_score}-${match.away_score}`
                     : t('common.unplayed')}
