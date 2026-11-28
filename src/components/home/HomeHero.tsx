@@ -1,60 +1,72 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import ClubCrest from '@/components/ClubCrest'
-import HeroPhoto from '@/components/HeroPhoto'
 import type { News } from '@/lib/news'
 
-// 全幅のスタジアム写真。左上にクラブ名、左下に最新ニュースの見出しプレート
 export default function HomeHero({ clubName, slides }: { clubName: string; slides: News[] }) {
   const [index, setIndex] = useState(0)
   const count = slides.length
 
   useEffect(() => {
     if (count < 2) return
-    const timer = setInterval(() => setIndex((i) => (i + 1) % count), 7000)
+    const timer = setInterval(() => setIndex((i) => (i + 1) % count), 6000)
     return () => clearInterval(timer)
   }, [count])
 
-  const current = count > 0 ? slides[index % count] : null
+  if (count === 0) {
+    return (
+      <section className="flex min-h-[280px] flex-col items-center justify-center gap-4 bg-club-navy px-6 py-16 text-center text-white md:h-full md:min-h-[420px]">
+        <ClubCrest size="lg" alt={`${clubName} crest`} />
+        <h1 className="font-display text-3xl font-bold uppercase tracking-wide md:text-5xl">{clubName}</h1>
+      </section>
+    )
+  }
+
+  const current = slides[index % count]
 
   return (
-    <section className="relative min-h-[420px] overflow-hidden text-white md:min-h-[520px]">
-      <HeroPhoto />
-
-      <div className="relative mx-auto flex min-h-[420px] max-w-7xl flex-col justify-between px-4 pt-8 md:min-h-[520px] md:px-8 md:pt-12">
-        <div className="flex items-center gap-4">
-          <ClubCrest size="lg" alt={`${clubName} crest`} />
-          <h1 className="font-display text-5xl font-black leading-[0.9] md:text-8xl">{clubName}</h1>
-        </div>
-
-        {current && (
-          <div className="flex items-end justify-between gap-4">
-            <Link
-              to={`/news/${current.slug}`}
-              className="block w-full bg-white px-5 pb-5 pt-4 md:w-auto md:max-w-[62%] md:px-8 md:pb-6"
-            >
-              {current.category && <div className="mb-1 text-xs font-bold text-club-gold">{current.category}</div>}
-              <div className="font-display text-2xl font-black normal-case leading-[1.1] text-club-navy md:text-4xl">
-                {current.title}
-              </div>
-            </Link>
-            {count > 1 && (
-              <div className="mb-2 hidden gap-1 md:flex">
-                {slides.map((slide, i) => (
-                  <button
-                    key={slide.id}
-                    type="button"
-                    aria-label={`${i + 1}`}
-                    aria-current={i === index}
-                    onClick={() => setIndex(i)}
-                    className={`h-1.5 transition-all ${i === index ? 'w-8 bg-club-gold' : 'w-5 bg-white/60 hover:bg-white'}`}
-                  />
-                ))}
-              </div>
-            )}
-          </div>
+    <section className="relative min-h-[300px] overflow-hidden bg-club-navy text-white md:h-full md:min-h-[420px]">
+      <Link to={`/news/${current.slug}`} className="absolute inset-0 flex flex-col justify-end">
+        {current.cover_image_url && (
+          <img src={current.cover_image_url} alt="" className="absolute inset-0 h-full w-full object-cover" />
         )}
-      </div>
+        <div className="absolute inset-0 bg-gradient-to-t from-club-navy-2/90 via-club-navy/40 to-club-navy/10" />
+        <h1 className="relative px-6 pb-14 font-display text-2xl font-bold leading-tight md:px-10 md:pb-16 md:text-4xl">
+          {current.title}
+        </h1>
+      </Link>
+
+      {count > 1 && (
+        <>
+          <div className="absolute inset-x-0 bottom-5 flex justify-center gap-2">
+            {slides.map((slide, i) => (
+              <button
+                key={slide.id}
+                type="button"
+                aria-label={`${i + 1}`}
+                onClick={() => setIndex(i)}
+                className={`h-1 rounded-full transition-all ${i === index ? 'w-8 bg-white' : 'w-6 bg-white/50'}`}
+              />
+            ))}
+          </div>
+          <button
+            type="button"
+            aria-label="prev"
+            onClick={() => setIndex((index - 1 + count) % count)}
+            className="absolute left-2 top-1/2 hidden -translate-y-1/2 px-2 py-3 text-2xl text-white/80 hover:text-white md:block"
+          >
+            ‹
+          </button>
+          <button
+            type="button"
+            aria-label="next"
+            onClick={() => setIndex((index + 1) % count)}
+            className="absolute right-2 top-1/2 hidden -translate-y-1/2 px-2 py-3 text-2xl text-white/80 hover:text-white md:block"
+          >
+            ›
+          </button>
+        </>
+      )}
     </section>
   )
 }

@@ -1,29 +1,25 @@
 import { Link } from 'react-router-dom'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 
-// ヒーロー直下の細い一列。リンク集に見えないよう、帯として端まで引く
 export default function HomeQuickLinks() {
   const { t } = useLanguage()
   const items = [
-    { to: '/players', label: t('home.theSquad') },
     { to: '/matches', label: t('home.quick.matches') },
+    { to: '/players', label: t('home.quick.squad') },
     { to: '/schedule', label: t('home.quick.schedule') },
-    { to: '/club', label: t('footer.club') },
   ]
 
   return (
-    <nav className="border-b border-club-line bg-white">
-      <div className="mx-auto grid max-w-7xl grid-cols-2 md:grid-cols-4">
-        {items.map((item) => (
-          <Link
-            key={item.to}
-            to={item.to}
-            className="border-b-[3px] border-transparent px-4 py-4 text-center font-display text-lg font-bold text-club-navy transition-colors hover:border-club-gold md:px-8 md:text-left md:text-xl"
-          >
-            {item.label}
-          </Link>
-        ))}
-      </div>
-    </nav>
+    <section className="mx-auto grid max-w-7xl grid-cols-3 gap-3 px-4 py-8 md:px-8">
+      {items.map((item) => (
+        <Link
+          key={item.to}
+          to={item.to}
+          className="flex h-24 items-end rounded-md bg-gradient-to-br from-club-navy to-club-navy-2 p-3 font-display text-sm font-bold text-white transition-opacity hover:opacity-90 md:h-32 md:p-4 md:text-xl"
+        >
+          {item.label}
+        </Link>
+      ))}
+    </section>
   )
 }

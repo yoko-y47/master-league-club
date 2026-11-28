@@ -1,50 +1,47 @@
 import { Link } from 'react-router-dom'
-import SectionTitle from '@/components/SectionTitle'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import type { News } from '@/lib/news'
 
-// 一覧は画像なしの見出しリスト。左に日付、右に見出し
 export default function HomeLatestNews({ articles }: { articles: News[] }) {
   const { t } = useLanguage()
   if (articles.length === 0) return null
 
-  const [lead, ...rest] = articles.slice(0, 5)
-
   return (
-    <section>
-      <SectionTitle to="/news" linkLabel={t('home.viewAll')}>
-        {t('home.latestNews')}
-      </SectionTitle>
+    <section className="bg-club-navy py-10 text-white md:py-14">
+      <div className="mx-auto max-w-7xl px-4 md:px-8">
+        <div className="mb-6 flex items-center justify-between">
+          <h2 className="font-display text-3xl font-bold md:text-4xl">{t('home.latestNews')}</h2>
+          <Link
+            to="/news"
+            className="shrink-0 rounded-md bg-club-gold px-5 py-2.5 font-display text-sm font-bold text-club-navy hover:opacity-90"
+          >
+            {t('home.viewAll')}
+          </Link>
+        </div>
 
-      <div className="grid gap-x-10 gap-y-6 xl:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-        <Link to={`/news/${lead.slug}`} className="group block">
-          {lead.cover_image_url ? (
-            <img src={lead.cover_image_url} alt="" className="aspect-[16/10] w-full rounded-sm object-cover" />
-          ) : (
-            <div className="aspect-[16/10] w-full rounded-sm bg-club-navy" />
-          )}
-          <div className="mt-3 text-xs text-club-muted">
-            {lead.category && <span className="mr-2 font-bold text-club-gold">{lead.category}</span>}
-            {new Date(lead.published_at!).toLocaleDateString()}
-          </div>
-          <div className="mt-1 font-display text-2xl font-extrabold normal-case leading-tight text-club-navy group-hover:underline md:text-3xl">
-            {lead.title}
-          </div>
-        </Link>
-
-        <div className="divide-y divide-club-line border-t border-club-line">
-          {rest.map((article) => (
+        <div className="-mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0 lg:grid-cols-5">
+          {articles.slice(0, 5).map((article) => (
             <Link
               key={article.id}
               to={`/news/${article.slug}`}
-              className="group grid grid-cols-[88px_1fr] gap-4 py-4 md:grid-cols-[100px_1fr]"
+              className="flex w-60 shrink-0 snap-start flex-col overflow-hidden rounded-lg bg-white text-club-navy transition-transform hover:-translate-y-0.5 md:w-auto"
             >
-              <div className="text-xs text-club-muted">
-                <div className="font-bold text-club-navy">{new Date(article.published_at!).toLocaleDateString()}</div>
-                {article.category && <div className="mt-0.5 text-club-gold">{article.category}</div>}
-              </div>
-              <div className="font-display text-lg font-bold normal-case leading-snug text-club-navy group-hover:underline md:text-xl">
-                {article.title}
+              {article.cover_image_url ? (
+                <img src={article.cover_image_url} alt="" className="h-36 w-full object-cover" />
+              ) : (
+                <div className="h-36 w-full bg-club-navy-2" />
+              )}
+              <div className="flex flex-1 flex-col justify-between gap-4 p-4">
+                <div className="font-display text-base font-bold leading-snug">{article.title}</div>
+                <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.15em]">
+                  {article.category && (
+                    <>
+                      <span className="text-club-gold">{article.category}</span>
+                      <span className="h-3 w-px bg-club-line" />
+                    </>
+                  )}
+                  <span className="text-club-muted">{new Date(article.published_at!).toLocaleDateString()}</span>
+                </div>
               </div>
             </Link>
           ))}

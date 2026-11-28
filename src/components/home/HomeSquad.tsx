@@ -1,4 +1,4 @@
-import SectionTitle from '@/components/SectionTitle'
+import { Link } from 'react-router-dom'
 import PlayerCard from '@/components/PlayerCard'
 import PositionGroupedPlayers from '@/components/PositionGroupedPlayers'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
@@ -29,9 +29,17 @@ export default function HomeSquad({ rows }: { rows: Row[] }) {
 
   return (
     <section className="mb-10">
-      <SectionTitle to="/players" linkLabel={t('home.viewSquad')}>
-        {t('home.theSquad')}
-      </SectionTitle>
+      <div className="mb-4 flex items-center justify-between border-l-4 border-club-gold pl-3">
+        <h2 className="font-display text-lg font-extrabold uppercase tracking-wide text-club-navy md:text-xl">
+          {t('home.theSquad')}
+        </h2>
+        <Link
+          to="/players"
+          className="text-xs font-bold uppercase tracking-wider text-club-muted hover:text-club-navy"
+        >
+          {t('home.viewSquad')}
+        </Link>
+      </div>
 
       <PositionGroupedPlayers
         rows={topRows}
