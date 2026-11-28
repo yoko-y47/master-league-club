@@ -30,7 +30,7 @@ export default function HomeSquad({ rows }: { rows: Row[] }) {
   return (
     <section className="mb-10">
       <div className="mb-4 flex items-center justify-between border-l-4 border-club-gold pl-3">
-        <h2 className="font-display text-lg font-extrabold uppercase tracking-wide text-club-navy md:text-xl">
+        <h2 className="font-display text-2xl font-extrabold uppercase tracking-wide text-club-navy md:text-3xl">
           {t('home.theSquad')}
         </h2>
         <Link
@@ -44,6 +44,7 @@ export default function HomeSquad({ rows }: { rows: Row[] }) {
       <PositionGroupedPlayers
         rows={topRows}
         keepOrder
+        compact
         renderCard={(row) => (
           <PlayerCard player={row.players} squadNumber={row.squad_number} to={`/players/${row.players.id}`} />
         )}

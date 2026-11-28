@@ -8,11 +8,14 @@ export default function PositionGroupedPlayers({
   rows,
   renderCard,
   keepOrder = false,
+  compact = false,
 }: {
   rows: Row[]
   renderCard: (row: Row) => ReactNode
   // true のとき、グループ内は渡した順のまま並べる（背番号順に並べ直さない）
   keepOrder?: boolean
+  // true のとき、ポジションを2列に並べ、各ポジションは3人ずつ横に並べる（少人数の表示用）
+  compact?: boolean
 }) {
   const { t } = useLanguage()
   const order = new Map(rows.map((row, index) => [row.id, index]))
@@ -21,13 +24,19 @@ export default function PositionGroupedPlayers({
   )
 
   return (
-    <div className="space-y-6">
+    <div className={compact ? 'grid gap-x-10 gap-y-8 md:grid-cols-2' : 'space-y-6'}>
       {groups.map((group) => (
         <div key={group.label}>
-          <h3 className="mb-3 font-display text-lg font-bold text-club-muted">
+          <h3 className="mb-3 border-b border-club-line pb-1 font-display text-base font-bold text-club-muted">
             {group.label}
           </h3>
-          <div className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
+          <div
+            className={
+              compact
+                ? 'grid grid-cols-3 gap-x-4 gap-y-6'
+                : 'grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6'
+            }
+          >
             {group.rows.map((row) => (
               <div key={row.id} className="min-w-0">
                 {renderCard(row)}

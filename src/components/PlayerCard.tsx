@@ -41,7 +41,7 @@ export default function PlayerCard({
           </div>
         )}
         {squadNumber !== null && squadNumber !== undefined && (
-          <div className="scoreboard-digit absolute bottom-0 left-0 bg-club-navy px-2.5 pb-1.5 pt-2 text-3xl text-white md:text-4xl">
+          <div className="scoreboard-digit absolute bottom-0 left-0 bg-club-navy px-3 pb-2 pt-2.5 text-4xl text-white md:text-5xl">
             {squadNumber}
           </div>
         )}
@@ -49,7 +49,7 @@ export default function PlayerCard({
       </div>
       <div className="mt-2.5">
         <PlayerName player={player} size="md" />
-        {subtitle && <div className="mt-0.5 text-xs text-club-muted">{subtitle}</div>}
+        {subtitle && <div className="mt-0.5 text-sm text-club-muted">{subtitle}</div>}
         {footer && <div className="mt-1">{footer}</div>}
       </div>
     </>

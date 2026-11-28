@@ -77,13 +77,13 @@ body {
   color-scheme: dark;
   --kit-stage: #111a2e;
   --color-club-bg: #070d1c;
-  --color-club-line: #1f2e4a;
+  --color-club-line: #2b4066;
   --color-club-ink: #e6ebf3;
-  --color-club-muted: #93a3b8;
+  --color-club-muted: #aebdd1;
 }
 
 .dark .bg-white {
-  background-color: #0f1a30;
+  background-color: #101e38;
 }
 
 .dark .text-club-navy {

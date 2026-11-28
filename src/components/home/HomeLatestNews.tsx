@@ -2,6 +2,21 @@ import { Link } from 'react-router-dom'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import type { News } from '@/lib/news'
 
+function Meta({ article }: { article: News }) {
+  return (
+    <div className="flex items-center gap-2 text-xs font-semibold">
+      {article.category && (
+        <>
+          <span className="text-club-gold">{article.category}</span>
+          <span className="h-3 w-px bg-club-line" />
+        </>
+      )}
+      <span className="text-club-muted">{new Date(article.published_at!).toLocaleDateString()}</span>
+    </div>
+  )
+}
+
+// 1本目を大きく（2列ぶん）、残りは3列。スマホは1列ずつ縦に並べ、見出しを折り返さず読める幅にする
 export default function HomeLatestNews({ articles }: { articles: News[] }) {
   const { t } = useLanguage()
   if (articles.length === 0) return null
@@ -9,7 +24,7 @@ export default function HomeLatestNews({ articles }: { articles: News[] }) {
   return (
     <section className="bg-club-navy py-10 text-white md:py-14">
       <div className="mx-auto max-w-7xl px-4 md:px-8">
-        <div className="mb-6 flex items-center justify-between">
+        <div className="mb-6 flex items-center justify-between gap-4">
           <h2 className="font-display text-3xl font-bold md:text-4xl">{t('home.latestNews')}</h2>
           <Link
             to="/news"
@@ -19,32 +34,39 @@ export default function HomeLatestNews({ articles }: { articles: News[] }) {
           </Link>
         </div>
 
-        <div className="-mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0 lg:grid-cols-5">
-          {articles.slice(0, 5).map((article) => (
-            <Link
-              key={article.id}
-              to={`/news/${article.slug}`}
-              className="flex w-60 shrink-0 snap-start flex-col overflow-hidden rounded-lg bg-white text-club-navy transition-transform hover:-translate-y-0.5 md:w-auto"
-            >
-              {article.cover_image_url ? (
-                <img src={article.cover_image_url} alt="" className="h-36 w-full object-cover" />
-              ) : (
-                <div className="h-36 w-full bg-club-navy-2" />
-              )}
-              <div className="flex flex-1 flex-col justify-between gap-4 p-4">
-                <div className="font-display text-base font-bold leading-snug">{article.title}</div>
-                <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.15em]">
-                  {article.category && (
-                    <>
-                      <span className="text-club-gold">{article.category}</span>
-                      <span className="h-3 w-px bg-club-line" />
-                    </>
-                  )}
-                  <span className="text-club-muted">{new Date(article.published_at!).toLocaleDateString()}</span>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {articles.slice(0, 5).map((article, index) => {
+            const lead = index === 0
+            return (
+              <Link
+                key={article.id}
+                to={`/news/${article.slug}`}
+                className={`group flex flex-col overflow-hidden rounded-lg bg-white text-club-navy transition-shadow hover:shadow-xl ${
+                  lead ? 'sm:col-span-2' : ''
+                }`}
+              >
+                {article.cover_image_url ? (
+                  <img
+                    src={article.cover_image_url}
+                    alt=""
+                    className={`w-full object-cover ${lead ? 'h-48 md:h-64' : 'h-40'}`}
+                  />
+                ) : (
+                  <div className={`w-full bg-club-navy-2 ${lead ? 'h-48 md:h-64' : 'h-40'}`} />
+                )}
+                <div className="flex flex-1 flex-col justify-between gap-4 p-5">
+                  <div
+                    className={`font-display font-bold normal-case leading-snug group-hover:underline ${
+                      lead ? 'text-2xl md:text-3xl' : 'text-xl'
+                    }`}
+                  >
+                    {article.title}
+                  </div>
+                  <Meta article={article} />
                 </div>
-              </div>
-            </Link>
-          ))}
+              </Link>
+            )
+          })}
         </div>
       </div>
     </section>

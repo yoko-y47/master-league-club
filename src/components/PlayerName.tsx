@@ -1,8 +1,8 @@
 import type { Player } from '@/lib/players'
 
 const sizeClasses = {
-  sm: { given: 'text-[10px]', family: 'text-sm', fallback: 'text-sm font-semibold' },
-  md: { given: 'text-xs', family: 'text-lg', fallback: 'text-sm font-semibold' },
+  sm: { given: 'text-xs', family: 'text-base', fallback: 'text-sm font-semibold' },
+  md: { given: 'text-sm', family: 'text-xl', fallback: 'text-base font-semibold' },
   lg: { given: 'text-sm', family: 'text-2xl md:text-3xl', fallback: 'text-2xl font-semibold md:text-3xl' },
 } as const
 

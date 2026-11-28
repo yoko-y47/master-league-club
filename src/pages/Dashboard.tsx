@@ -4,13 +4,11 @@ import HomeNextMatch from '@/components/home/HomeNextMatch'
 import HomeLatestResult from '@/components/home/HomeLatestResult'
 import HomeLatestNews from '@/components/home/HomeLatestNews'
 import HomeQuickLinks from '@/components/home/HomeQuickLinks'
-import HomeTile from '@/components/home/HomeTile'
 import HomeSquad from '@/components/home/HomeSquad'
 import HomeLatestMatches from '@/components/home/HomeLatestMatches'
 import HomeUpcomingMatches from '@/components/home/HomeUpcomingMatches'
 import HomeClub from '@/components/home/HomeClub'
 import { useClub } from '@/lib/ClubContext'
-import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { supabase } from '@/lib/supabaseClient'
 import type { Match } from '@/lib/matches'
 import type { News } from '@/lib/news'
@@ -21,7 +19,6 @@ type SquadRow = SquadMembership & { players: Player }
 
 export default function Dashboard() {
   const { club } = useClub()
-  const { t } = useLanguage()
   const [newsArticles, setNewsArticles] = useState<News[]>([])
   const [nextMatch, setNextMatch] = useState<MatchRow | null>(null)
   const [latestResult, setLatestResult] = useState<MatchRow | null>(null)
@@ -126,12 +123,11 @@ export default function Dashboard() {
 
   return (
     <div>
-      <section className="mx-auto grid max-w-7xl grid-cols-2 gap-3 px-4 pt-4 md:grid-cols-3 md:grid-rows-2 md:px-8">
-        <div className="col-span-2 overflow-hidden rounded-md md:row-span-2">
+      <section className="mx-auto grid max-w-7xl gap-3 px-4 pt-4 md:grid-cols-[minmax(0,1fr)_300px] md:px-8">
+        <div className="overflow-hidden rounded-md">
           <HomeHero clubName={club.name} slides={slides} />
         </div>
-        <HomeTile to="/players" label={t('home.theSquad')} className="rounded-md" />
-        <HomeTile to="/club" label={t('footer.club')} className="rounded-md" />
+        <HomeQuickLinks />
       </section>
 
       <div className="mt-4">
@@ -139,7 +135,6 @@ export default function Dashboard() {
         <HomeLatestResult clubName={club.name} match={latestResult} />
       </div>
       <HomeLatestNews articles={newsArticles} />
-      <HomeQuickLinks />
 
       <div className="mx-auto max-w-7xl px-4 pt-2 md:px-8">
         <HomeSquad rows={squad} />
