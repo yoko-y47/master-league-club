@@ -9,7 +9,7 @@ export default function UniformArchive() {
   const { t } = useLanguage()
   return (
     <>
-      <PageHeading title={t('uniformArchive.title')} />
+      <PageHeading title={t('uniformArchive.title')} variant="band" />
       <Suspense fallback={<p className="text-sm text-club-muted">{t('common.loading')}</p>}>
         <KitArchiveStage />
       </Suspense>

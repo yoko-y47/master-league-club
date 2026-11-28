@@ -1,3 +1,4 @@
+import EmptyState from '@/components/EmptyState'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import PageHeading from '@/components/PublicPageHeading'
@@ -58,14 +59,14 @@ export default function Schedule() {
 
   return (
     <>
-      <PageHeading title={t('schedule.title')} description={t('schedule.desc')} />
+      <PageHeading title={t('schedule.title')} description={t('schedule.desc')} variant="band" />
 
       {loading ? (
         <p className="text-sm text-club-muted">{t('common.loading')}</p>
       ) : !hasCurrentSeason ? (
-        <p className="text-sm text-club-muted">{t('common.noCurrentSeason')}</p>
+        <EmptyState name="noSeason" to="/admin/seasons" />
       ) : matches.length === 0 ? (
-        <p className="text-sm text-club-muted">{t('schedule.empty')}</p>
+        <EmptyState name="schedule" to="/admin/matches" />
       ) : (
         <div className="divide-y divide-club-line rounded-lg border border-club-line bg-white">
           {matches.map((match) => (

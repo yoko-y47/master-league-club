@@ -1,3 +1,4 @@
+import EmptyState from '@/components/EmptyState'
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import PageHeading from '@/components/PublicPageHeading'
@@ -158,9 +159,9 @@ export default function Rankings() {
       {loading ? (
         <p className="text-sm text-club-muted">{t('common.loading')}</p>
       ) : !hasCurrentSeason ? (
-        <p className="text-sm text-club-muted">{t('common.noCurrentSeason')}</p>
+        <EmptyState name="noSeason" to="/admin/seasons" />
       ) : sorted.length === 0 ? (
-        <p className="text-sm text-club-muted">{t('rankings.empty')}</p>
+        <EmptyState name="rankings" to="/admin/matches" />
       ) : (
         <div className="overflow-x-auto rounded-lg border border-club-line bg-white">
           <table className="w-full min-w-[640px] text-sm">

@@ -45,7 +45,7 @@ export default function UniformCurrent() {
 
   return (
     <>
-      <PageHeading title={t('uniformCurrent.title')} description={t('uniformCurrent.desc')} />
+      <PageHeading title={t('uniformCurrent.title')} description={t('uniformCurrent.desc')} variant="band" />
 
       {loading ? (
         <p className="text-sm text-club-muted">{t('common.loading')}</p>

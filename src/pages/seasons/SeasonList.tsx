@@ -1,3 +1,4 @@
+import EmptyState from '@/components/EmptyState'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import PageHeading from '@/components/PublicPageHeading'
@@ -33,7 +34,7 @@ export default function SeasonList() {
       {loading ? (
         <p className="text-sm text-club-muted">{t('common.loading')}</p>
       ) : seasons.length === 0 ? (
-        <p className="text-sm text-club-muted">{t('seasons.empty')}</p>
+        <EmptyState name="seasons" to="/admin/seasons" />
       ) : (
         <div className="divide-y divide-club-line rounded-lg border border-club-line bg-white">
           {seasons.map((season) => (

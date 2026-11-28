@@ -1,3 +1,4 @@
+import EmptyState from '@/components/EmptyState'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import PageHeading from '@/components/PublicPageHeading'
@@ -56,14 +57,14 @@ export default function MatchList() {
 
   return (
     <>
-      <PageHeading title={t('matches.pageTitle')} description={t('matches.pageDesc.public')} />
+      <PageHeading title={t('matches.pageTitle')} description={t('matches.pageDesc.public')} variant="band" />
 
       {loading ? (
         <p className="text-sm text-club-muted">{t('common.loading')}</p>
       ) : !hasCurrentSeason ? (
-        <p className="text-sm text-club-muted">{t('common.noCurrentSeason')}</p>
+        <EmptyState name="noSeason" to="/admin/seasons" />
       ) : matches.length === 0 ? (
-        <p className="text-sm text-club-muted">{t('matches.emptyForSeason')}</p>
+        <EmptyState name="matches" to="/admin/matches" />
       ) : (
         <div className="divide-y divide-club-line border-t border-club-line">
           {matches.map((match) => {

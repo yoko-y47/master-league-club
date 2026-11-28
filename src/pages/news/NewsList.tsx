@@ -1,3 +1,4 @@
+import EmptyState from '@/components/EmptyState'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import PageHeading from '@/components/PublicPageHeading'
@@ -29,12 +30,17 @@ export default function NewsList() {
 
   return (
     <>
-      <PageHeading title={t('news.pageTitle')} description={t('news.pageDesc.public')} />
+      <PageHeading
+        title={t('news.pageTitle')}
+        description={t('news.pageDesc.public')}
+        variant="count"
+        count={loading ? undefined : articles.length}
+      />
 
       {loading ? (
         <p className="text-sm text-club-muted">{t('common.loading')}</p>
       ) : articles.length === 0 ? (
-        <p className="text-sm text-club-muted">{t('news.empty')}</p>
+        <EmptyState name="news" to="/admin/news" />
       ) : (
         <div className="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
           {articles.map((article) => (

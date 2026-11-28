@@ -1,3 +1,4 @@
+import EmptyState from '@/components/EmptyState'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import PageHeading from '@/components/PublicPageHeading'
@@ -78,11 +79,11 @@ export default function Youth() {
       {loading ? (
         <p className="text-sm text-club-muted">{t('common.loading')}</p>
       ) : !hasCurrentSeason ? (
-        <p className="text-sm text-club-muted">{t('common.noCurrentSeason')}</p>
+        <EmptyState name="noSeason" to="/admin/seasons" />
       ) : (
         <>
           {rows.length === 0 ? (
-            <p className="mb-8 text-sm text-club-muted">{t('youth.empty')}</p>
+            <EmptyState name="youth" to="/admin/players" />
           ) : (
             <div className="mb-8 divide-y divide-club-line rounded-lg border border-club-line bg-white">
               {rows.map((row) => (

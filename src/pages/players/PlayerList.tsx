@@ -1,3 +1,4 @@
+import EmptyState from '@/components/EmptyState'
 import { useEffect, useState } from 'react'
 import PageHeading from '@/components/PublicPageHeading'
 import PlayerCard from '@/components/PlayerCard'
@@ -52,14 +53,19 @@ export default function PlayerList() {
 
   return (
     <>
-      <PageHeading title={t('players.pageTitle')} description={t('players.pageDesc.public')} />
+      <PageHeading
+        title={t('players.pageTitle')}
+        description={t('players.pageDesc.public')}
+        variant="count"
+        count={loading ? undefined : rows.length}
+      />
 
       {loading ? (
         <p className="text-sm text-club-muted">{t('common.loading')}</p>
       ) : !hasCurrentSeason ? (
-        <p className="text-sm text-club-muted">{t('common.noCurrentSeason')}</p>
+        <EmptyState name="noSeason" to="/admin/seasons" />
       ) : rows.length === 0 ? (
-        <p className="text-sm text-club-muted">{t('players.emptySquad')}</p>
+        <EmptyState name="players" to="/admin/players" />
       ) : (
         <PositionGroupedPlayers
           rows={rows}

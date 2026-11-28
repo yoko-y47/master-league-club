@@ -11,12 +11,12 @@ export default function HomeLatestNews({ articles }: { articles: News[] }) {
   const [lead, ...rest] = articles.slice(0, 5)
 
   return (
-    <section className="mx-auto max-w-7xl px-4 py-10 md:px-8 md:py-14">
+    <section>
       <SectionTitle to="/news" linkLabel={t('home.viewAll')}>
         {t('home.latestNews')}
       </SectionTitle>
 
-      <div className="grid gap-x-10 gap-y-6 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+      <div className="grid gap-x-10 gap-y-6 xl:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
         <Link to={`/news/${lead.slug}`} className="group block">
           {lead.cover_image_url ? (
             <img src={lead.cover_image_url} alt="" className="aspect-[16/10] w-full rounded-sm object-cover" />
@@ -27,7 +27,7 @@ export default function HomeLatestNews({ articles }: { articles: News[] }) {
             {lead.category && <span className="mr-2 font-bold text-club-gold">{lead.category}</span>}
             {new Date(lead.published_at!).toLocaleDateString()}
           </div>
-          <div className="mt-1 font-display text-2xl font-extrabold leading-tight text-club-navy group-hover:underline md:text-3xl">
+          <div className="mt-1 font-display text-2xl font-extrabold normal-case leading-tight text-club-navy group-hover:underline md:text-3xl">
             {lead.title}
           </div>
         </Link>
@@ -43,7 +43,7 @@ export default function HomeLatestNews({ articles }: { articles: News[] }) {
                 <div className="font-bold text-club-navy">{new Date(article.published_at!).toLocaleDateString()}</div>
                 {article.category && <div className="mt-0.5 text-club-gold">{article.category}</div>}
               </div>
-              <div className="font-display text-lg font-bold leading-snug text-club-navy group-hover:underline md:text-xl">
+              <div className="font-display text-lg font-bold normal-case leading-snug text-club-navy group-hover:underline md:text-xl">
                 {article.title}
               </div>
             </Link>

@@ -2,14 +2,15 @@
 @import "tailwindcss";
 
 @theme {
-  /* 塩の街らしい冷たい白と、紋章の紺。金は差し色にだけ使う */
-  --color-club-navy: #13263e;
-  --color-club-navy-2: #1f3c5e;
-  --color-club-bg: #eceeea;
-  --color-club-line: #c9d0d2;
-  --color-club-ink: #0d1826;
-  --color-club-muted: #566475;
-  --color-club-gold: #d2a22a;
+  /* 紺寄りの冷たい灰と、紋章の紺。金は差し色にだけ使う */
+  --color-club-deep: #0b1533;
+  --color-club-navy: #0d1b3e;
+  --color-club-navy-2: #1a2d57;
+  --color-club-bg: #e9edf3;
+  --color-club-line: #c5cedc;
+  --color-club-ink: #0b1533;
+  --color-club-muted: #5a6a82;
+  --color-club-gold: #d8a928;
 
   --font-display: 'Archivo', 'Noto Sans JP', sans-serif;
   --font-sans: 'Archivo', 'Noto Sans JP', sans-serif;
@@ -36,10 +37,16 @@ body {
   font-feature-settings: 'tnum' 1;
 }
 
-/* 見出しと数字は極細幅。本文は標準幅のまま */
+/* 見出しと数字は極細幅。英語は大文字（クラブの書体）。本文は標準幅のまま */
 .font-display {
   font-stretch: 72%;
-  letter-spacing: 0.005em;
+  letter-spacing: 0.015em;
+}
+
+@layer base {
+  .font-display {
+    text-transform: uppercase;
+  }
 }
 
 /* スコアボードの数字（試合結果の主役） */
@@ -69,14 +76,14 @@ body {
 .dark {
   color-scheme: dark;
   --kit-stage: #111a2e;
-  --color-club-bg: #0a121e;
-  --color-club-line: #223249;
+  --color-club-bg: #070d1c;
+  --color-club-line: #1f2e4a;
   --color-club-ink: #e6ebf3;
   --color-club-muted: #93a3b8;
 }
 
 .dark .bg-white {
-  background-color: #101c2d;
+  background-color: #0f1a30;
 }
 
 .dark .text-club-navy {
@@ -84,12 +91,12 @@ body {
 }
 
 .dark .bg-club-ink {
-  background-color: #060c16;
+  background-color: #050914;
 }
 
 /* Keep navy text on gold buttons/badges readable. */
 .dark .bg-club-gold {
-  color: #13263e;
+  color: #0b1533;
 }
 
 /* iOS Safari zooms in on focus when a form control's font-size is under 16px. */

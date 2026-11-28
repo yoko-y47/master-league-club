@@ -1,3 +1,4 @@
+import EmptyState from '@/components/EmptyState'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import PageHeading from '@/components/PublicPageHeading'
@@ -49,12 +50,17 @@ export default function TransferList() {
 
   return (
     <>
-      <PageHeading title={t('transfers.pageTitle')} description={t('transfers.pageDesc.public')} />
+      <PageHeading
+        title={t('transfers.pageTitle')}
+        description={t('transfers.pageDesc.public')}
+        variant="count"
+        count={loading ? undefined : transfers.length}
+      />
 
       {loading ? (
         <p className="text-sm text-club-muted">{t('common.loading')}</p>
       ) : transfers.length === 0 ? (
-        <p className="text-sm text-club-muted">{t('transfers.empty')}</p>
+        <EmptyState name="transfers" to="/admin/transfers" />
       ) : (
         <div className="divide-y divide-club-line rounded-lg border border-club-line bg-white">
           {transfers.map((transfer) => (

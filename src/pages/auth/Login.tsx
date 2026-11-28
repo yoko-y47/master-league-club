@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import ClubCrest from '@/components/ClubCrest'
+import HeroPhoto from '@/components/HeroPhoto'
 import { useAuth } from '@/lib/AuthContext'
 import { takeLinkError } from '@/lib/authLink'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
@@ -60,15 +61,17 @@ export default function Login() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-club-bg px-4">
-      <div className="w-full max-w-sm rounded-lg border border-club-line bg-white p-6 shadow-sm">
-        <div className="mb-6 flex flex-col items-center gap-2 text-center">
+    <div className="grid min-h-screen md:grid-cols-[1.1fr_1fr]">
+      <div className="relative flex min-h-[240px] flex-col justify-end overflow-hidden bg-club-deep p-6 text-white md:p-12">
+        <HeroPhoto />
+        <div className="relative">
           <ClubCrest size="lg" />
-          <h1 className="font-display text-lg font-semibold text-club-navy">
-            {t('auth.appName')}
-          </h1>
+          <h1 className="mt-5 font-display text-5xl font-black leading-[0.9] md:text-7xl">{t('auth.appName')}</h1>
         </div>
+      </div>
 
+      <div className="flex items-center justify-center bg-white px-6 py-10">
+      <div className="w-full max-w-sm">
         <div className="mb-5 flex rounded-md border border-club-line p-1 text-sm">
           <button
             type="button"
@@ -141,6 +144,7 @@ export default function Login() {
             </button>
           )}
         </form>
+      </div>
       </div>
     </div>
   )

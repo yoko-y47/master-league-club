@@ -1,3 +1,4 @@
+import EmptyState from '@/components/EmptyState'
 import { useEffect, useState } from 'react'
 import PageHeading from '@/components/PublicPageHeading'
 import { useClub } from '@/lib/ClubContext'
@@ -78,7 +79,7 @@ export default function CompetitionList() {
       {loading ? (
         <p className="text-sm text-club-muted">{t('common.loading')}</p>
       ) : honours.length === 0 ? (
-        <p className="text-sm text-club-muted">{t('competitions.empty')}</p>
+        <EmptyState name="competitions" to="/admin/competitions" />
       ) : (
         <div className="divide-y divide-club-line rounded-lg border border-club-line bg-white">
           {honours.map((h) => (

@@ -70,31 +70,31 @@ export default function Layout() {
   return (
     <div className="flex min-h-screen flex-col">
       <header className="sticky top-0 z-30 border-b border-club-line bg-white">
-        <div className="mx-auto flex h-16 max-w-7xl items-stretch justify-between md:h-[72px]">
+        <div className="mx-auto flex h-16 max-w-7xl items-stretch justify-between lg:h-[72px]">
           <Link
             to="/"
             onClick={() => setMenuOpen(false)}
-            className="flex shrink-0 items-center gap-3 px-4 md:px-8"
+            className="flex shrink-0 items-center gap-3 px-4 lg:px-8"
           >
             <ClubCrest size="md" alt={club ? `${club.name} crest` : 'Club crest'} />
-            <div className="hidden leading-none md:block">
-              <div className="font-display text-2xl font-black text-club-navy">{club?.name}</div>
-              <div className="mt-1 text-[11px] text-club-muted">{t('layout.tagline')}</div>
+            <div className="hidden leading-none sm:block">
+              <div className="font-display text-xl font-black text-club-navy lg:text-2xl">{club?.name}</div>
+              <div className="mt-1 hidden text-[11px] text-club-muted xl:block">{t('layout.tagline')}</div>
             </div>
           </Link>
 
-          <div className="flex flex-1 items-center justify-end gap-5 px-2 md:px-8">
+          <div className="flex flex-1 items-center justify-end gap-5 px-2 lg:px-8">
             <DesktopNav />
 
-            <div className="hidden h-5 w-px bg-club-line md:block" />
+            <div className="hidden h-5 w-px bg-club-line lg:block" />
 
-            <LanguageToggle className="hidden !border-club-line md:flex [&_button]:text-club-muted [&_button[aria-pressed=true]]:bg-club-navy [&_button[aria-pressed=true]]:text-white" />
+            <LanguageToggle className="hidden !border-club-line lg:flex [&_button]:text-club-muted [&_button[aria-pressed=true]]:bg-club-navy [&_button[aria-pressed=true]]:text-white" />
 
-            <ThemeToggle className="hidden text-club-muted hover:!bg-club-bg md:flex" />
+            <ThemeToggle className="hidden text-club-muted hover:!bg-club-bg lg:flex" />
 
             <Link
               to="/admin"
-              className="hidden text-xs font-semibold text-club-muted transition-colors hover:text-club-navy md:inline"
+              className="hidden text-xs font-semibold text-club-muted transition-colors hover:text-club-navy lg:inline"
             >
               {t('layout.admin')}
             </Link>
@@ -102,12 +102,12 @@ export default function Layout() {
             <button
               type="button"
               onClick={() => supabase.auth.signOut()}
-              className="hidden text-xs font-semibold text-club-muted transition-colors hover:text-club-navy md:inline"
+              className="hidden text-xs font-semibold text-club-muted transition-colors hover:text-club-navy lg:inline"
             >
               {t('layout.signOut')}
             </button>
 
-            <div className="flex items-center md:hidden">
+            <div className="flex items-center lg:hidden">
               {quickLinks.map((item) => (
                 <Link
                   key={item.to}
@@ -136,7 +136,7 @@ export default function Layout() {
         </div>
 
         {menuOpen && (
-          <div className="border-t border-club-line bg-white md:hidden">
+          <div className="border-t border-club-line bg-white lg:hidden">
             <div className="mx-auto max-w-7xl">
               <NavMenu onNavigate={() => setMenuOpen(false)} />
               <div className="flex items-center gap-3 px-4 py-3">

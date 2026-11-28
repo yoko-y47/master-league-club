@@ -36,7 +36,7 @@ export default function DesktopNav() {
   }, [openLabel])
 
   return (
-    <nav ref={navRef} className="hidden items-center gap-8 md:flex">
+    <nav ref={navRef} className="hidden items-center gap-6 lg:flex xl:gap-8">
       {navItems.map((item, index) => {
         if (!item.children) {
           return (

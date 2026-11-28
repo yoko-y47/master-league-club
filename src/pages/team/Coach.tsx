@@ -1,3 +1,4 @@
+import EmptyState from '@/components/EmptyState'
 import { useEffect, useState } from 'react'
 import PageHeading from '@/components/PublicPageHeading'
 import PlayerAvatar from '@/components/PlayerAvatar'
@@ -43,7 +44,7 @@ export default function Coach() {
       {loading ? (
         <p className="text-sm text-club-muted">{t('common.loading')}</p>
       ) : coaches.length === 0 ? (
-        <p className="text-sm text-club-muted">{t('coach.empty')}</p>
+        <EmptyState name="coach" to="/admin/coach" />
       ) : (
         <>
           {current.length > 0 && (

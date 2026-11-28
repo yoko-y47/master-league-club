@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 
-// ヒーロー横の縦リンク。罫線で区切り、触れたら紺に塗りつぶす
+// ヒーロー直下の細い一列。リンク集に見えないよう、帯として端まで引く
 export default function HomeQuickLinks() {
   const { t } = useLanguage()
   const items = [
@@ -12,26 +12,18 @@ export default function HomeQuickLinks() {
   ]
 
   return (
-    <nav className="flex flex-col border-t-2 border-club-navy">
-      {items.map((item) => (
-        <Link
-          key={item.to}
-          to={item.to}
-          className="group flex flex-1 items-center justify-between border-b border-club-line px-1 py-4 font-display text-3xl font-black text-club-navy transition-colors hover:bg-club-navy hover:px-4 hover:text-white md:py-0"
-        >
-          {item.label}
-          <svg
-            viewBox="0 0 16 16"
-            className="h-4 w-4 text-club-muted group-hover:text-club-gold"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={2}
-            aria-hidden
+    <nav className="border-b border-club-line bg-white">
+      <div className="mx-auto grid max-w-7xl grid-cols-2 md:grid-cols-4">
+        {items.map((item) => (
+          <Link
+            key={item.to}
+            to={item.to}
+            className="border-b-[3px] border-transparent px-4 py-4 text-center font-display text-lg font-bold text-club-navy transition-colors hover:border-club-gold md:px-8 md:text-left md:text-xl"
           >
-            <path strokeLinecap="round" strokeLinejoin="round" d="M6 3l5 5-5 5" />
-          </svg>
-        </Link>
-      ))}
+            {item.label}
+          </Link>
+        ))}
+      </div>
     </nav>
   )
 }

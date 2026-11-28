@@ -8,9 +8,10 @@ import HomeSquad from '@/components/home/HomeSquad'
 import HomeLatestMatches from '@/components/home/HomeLatestMatches'
 import HomeUpcomingMatches from '@/components/home/HomeUpcomingMatches'
 import HomeClub from '@/components/home/HomeClub'
+import HomeTopScorers, { type TopScorer } from '@/components/home/HomeTopScorers'
 import { useClub } from '@/lib/ClubContext'
 import { supabase } from '@/lib/supabaseClient'
-import type { Match } from '@/lib/matches'
+import { matchResult, type Match, type MatchResult } from '@/lib/matches'
 import type { News } from '@/lib/news'
 import type { Player, SquadMembership } from '@/lib/players'
 
@@ -25,6 +26,7 @@ export default function Dashboard() {
   const [latestMatches, setLatestMatches] = useState<Match[]>([])
   const [upcomingMatches, setUpcomingMatches] = useState<MatchRow[]>([])
   const [squad, setSquad] = useState<SquadRow[]>([])
+  const [scorers, setScorers] = useState<TopScorer[]>([])
 
   useEffect(() => {
     if (!club) return
@@ -52,6 +54,7 @@ export default function Dashboard() {
         setLatestMatches([])
         setUpcomingMatches([])
         setSquad([])
+        setScorers([])
         return
       }
 
@@ -113,6 +116,39 @@ export default function Dashboard() {
       setLatestResult(withCompetitionName(resultData))
       setLatestMatches(recentData ?? [])
       setSquad((squadData ?? []) as SquadRow[])
+
+      // 得点ランキング上位3名（今シーズンの出場記録から集計）
+      const [{ data: allMatches }, { data: allSquad }] = await Promise.all([
+        supabase.from('matches').select('id').eq('season_id', season.id),
+        supabase.from('squad_memberships').select('player_id, squad_number, players(full_name)').eq('season_id', season.id),
+      ])
+      const matchIds = (allMatches ?? []).map((m) => m.id)
+      if (matchIds.length === 0) {
+        setScorers([])
+      } else {
+        const { data: statData } = await supabase.from('match_player_stats').select('player_id, goals').in('match_id', matchIds)
+        const goalsByPlayer = new Map<string, number>()
+        for (const row of (statData ?? []) as { player_id: string; goals: number }[]) {
+          goalsByPlayer.set(row.player_id, (goalsByPlayer.get(row.player_id) ?? 0) + row.goals)
+        }
+        const squadRows = (allSquad ?? []) as unknown as {
+          player_id: string
+          squad_number: number | null
+          players: { full_name: string } | null
+        }[]
+        setScorers(
+          squadRows
+            .map((r) => ({
+              playerId: r.player_id,
+              name: r.players?.full_name ?? '?',
+              squadNumber: r.squad_number,
+              goals: goalsByPlayer.get(r.player_id) ?? 0,
+            }))
+            .filter((r) => r.goals > 0)
+            .sort((a, b) => b.goals - a.goals)
+            .slice(0, 3),
+        )
+      }
     }
 
     load()
@@ -122,25 +158,31 @@ export default function Dashboard() {
 
   const slides = newsArticles.slice(0, 3)
 
+  const form = latestMatches
+    .map((m) => matchResult(m))
+    .filter((r): r is MatchResult => r !== null)
+    .reverse()
+
   return (
     <div>
-      <section className="mx-auto grid max-w-7xl gap-6 px-4 pt-6 md:grid-cols-[1fr_300px] md:px-8">
-        <HomeHero clubName={club.name} slides={slides} />
-        <HomeQuickLinks />
-      </section>
+      <HomeHero clubName={club.name} slides={slides} />
+      <HomeQuickLinks />
 
       {(nextMatch || latestResult) && (
-        <section className="mt-8 bg-club-navy text-white md:mt-10">
+        <section className="bg-club-deep text-white">
           <div className="mx-auto grid max-w-7xl md:grid-cols-2 md:divide-x md:divide-white/15 [&>div:nth-child(2)]:border-t [&>div:nth-child(2)]:border-white/15 md:[&>div:nth-child(2)]:border-t-0">
             <HomeNextMatch clubName={club.name} match={nextMatch} />
-            <HomeLatestResult clubName={club.name} match={latestResult} />
+            <HomeLatestResult clubName={club.name} match={latestResult} form={form} />
           </div>
         </section>
       )}
 
-      <HomeLatestNews articles={newsArticles} />
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-10 md:px-8 md:py-14 lg:grid-cols-[minmax(0,1fr)_320px]">
+        <HomeLatestNews articles={newsArticles} />
+        <HomeTopScorers scorers={scorers} />
+      </div>
 
-      <div className="mx-auto max-w-7xl px-4 pt-2 md:px-8">
+      <div className="mx-auto max-w-7xl px-4 md:px-8">
         <HomeSquad rows={squad} />
         <div className="grid gap-x-10 md:grid-cols-2">
           <HomeUpcomingMatches matches={upcomingMatches} />

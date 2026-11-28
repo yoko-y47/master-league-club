@@ -24,7 +24,7 @@ export default function PlayerName({
   if (player.given_name_en && player.family_name_en) {
     return (
       <div className={className}>
-        <div className={`font-display text-club-muted ${classes.given}`}>{toTitleCase(player.given_name_en)}</div>
+        <div className={`font-display normal-case text-club-muted ${classes.given}`}>{toTitleCase(player.given_name_en)}</div>
         <div className={`font-display font-bold uppercase leading-tight text-club-navy ${classes.family}`}>
           {player.family_name_en}
         </div>
