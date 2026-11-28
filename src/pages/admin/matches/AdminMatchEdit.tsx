@@ -716,7 +716,10 @@ export default function AdminMatchEdit() {
     const metaParts = [match.match_date, competition?.name, match.round_label].filter(Boolean)
     lines.push(metaParts.join(' ・ '))
     const [homeLabel, awayLabel] = match.home_away === 'home' ? [club.name, match.opponent_name] : [match.opponent_name, club.name]
-    lines.push(`${homeLabel} ${scoreText ?? '?'} ${awayLabel}${match.venue ? `（${match.venue}）` : ''}`)
+    // 「ホーム vs アウェイ」の並びなので、スコアもホーム-アウェイの順で書く（タイトル用の scoreText は自チーム-相手の順）
+    const homeAwayScoreText =
+      match.home_score !== null && match.away_score !== null ? `${match.home_score}-${match.away_score}` : '?'
+    lines.push(`${homeLabel} ${homeAwayScoreText} ${awayLabel}${match.venue ? `（${match.venue}）` : ''}`)
 
     const sortedGoals = [...goals].sort((a, b) => (a.minute ?? 999) - (b.minute ?? 999))
     if (sortedGoals.length > 0) {
