@@ -30,6 +30,9 @@ type Slots = Record<ScreenshotKind, SlotState>
 const emptySlot = (): SlotState => ({ files: [], status: 'idle', error: null })
 const emptySlots = (): Slots => ({ events: emptySlot(), lineup: emptySlot(), ratings: emptySlot(), teamStats: emptySlot() })
 
+const MAIN_KINDS: ScreenshotKind[] = ['events', 'ratings']
+const OPTIONAL_KINDS: ScreenshotKind[] = ['lineup', 'teamStats']
+
 const inputClass =
   'w-full rounded-md border border-club-line px-2 py-1.5 text-sm focus:border-club-navy focus:outline-none'
 
@@ -154,24 +157,9 @@ export default function ScreenshotImport({ opponentName, clubName, players, onAp
   const sectionTitle = 'mb-2 mt-5 text-xs font-bold uppercase tracking-wider text-club-navy'
   const rowClass = 'mb-2 grid items-center gap-2'
 
-  return (
-    <section className="mb-6 rounded-lg border border-club-line bg-white">
-      <button
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        className="flex w-full items-center justify-between px-4 py-3 text-left text-sm font-semibold text-club-navy"
-      >
-        <span>📷 {t('matches.import.title')}</span>
-        <span className="text-xs text-club-muted">{open ? '▲' : '▼'}</span>
-      </button>
-
-      {open && (
-        <div className="border-t border-club-line px-4 pb-4 pt-3">
-          <p className="mb-3 text-xs text-club-muted">{t('matches.import.hint')}</p>
-          <div className="space-y-3">
-            {SCREENSHOT_KINDS.map((kind) => {
-              const slot = slots[kind]
-              return (
+  function renderSlot(kind: ScreenshotKind) {
+    const slot = slots[kind]
+    return (
                 <div key={kind} className="rounded-md border border-club-line p-3">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-sm font-semibold text-club-navy">{t(`matches.import.slot.${kind}`)}</span>
@@ -206,9 +194,28 @@ export default function ScreenshotImport({ opponentName, clubName, players, onAp
                   />
                   {slot.error && <p className="mt-2 break-words text-xs text-red-600">{slot.error}</p>}
                 </div>
-              )
-            })}
-          </div>
+    )
+  }
+
+  return (
+    <section className="mb-6 rounded-lg border border-club-line bg-white">
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        className="flex w-full items-center justify-between px-4 py-3 text-left text-sm font-semibold text-club-navy"
+      >
+        <span>📷 {t('matches.import.title')}</span>
+        <span className="text-xs text-club-muted">{open ? '▲' : '▼'}</span>
+      </button>
+
+      {open && (
+        <div className="border-t border-club-line px-4 pb-4 pt-3">
+          <p className="mb-3 text-xs text-club-muted">{t('matches.import.hint')}</p>
+          <div className="space-y-3">{MAIN_KINDS.map((kind) => renderSlot(kind))}</div>
+          <details className="mt-3 rounded-md border border-dashed border-club-line p-3">
+            <summary className="cursor-pointer text-xs font-semibold text-club-muted">{t('matches.import.optional')}</summary>
+            <div className="mt-3 space-y-3">{OPTIONAL_KINDS.map((kind) => renderSlot(kind))}</div>
+          </details>
           {error && <p className="mt-3 text-sm text-red-600">{error}</p>}
           <div className="mt-4 flex items-center justify-end gap-3">
             {(draft || Object.keys(results).length > 0) && (
