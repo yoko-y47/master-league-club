@@ -99,8 +99,7 @@ export default function Dashboard() {
             .select('*, players(*)')
             .eq('season_id', season.id)
             .eq('status', 'active')
-            .order('overall_rating', { ascending: false, nullsFirst: false })
-            .limit(4),
+            .order('overall_rating', { ascending: false, nullsFirst: false }),
         ])
 
       function withCompetitionName(row: unknown): MatchRow | null {

@@ -7,12 +7,18 @@ type Row = SquadMembership & { players: Player }
 export default function PositionGroupedPlayers({
   rows,
   renderCard,
+  keepOrder = false,
 }: {
   rows: Row[]
   renderCard: (row: Row) => ReactNode
+  // true のとき、グループ内は渡した順のまま並べる（背番号順に並べ直さない）
+  keepOrder?: boolean
 }) {
   const { t } = useLanguage()
-  const groups = groupPlayersByPosition(rows, t('players.positionOther'))
+  const order = new Map(rows.map((row, index) => [row.id, index]))
+  const groups = groupPlayersByPosition(rows, t('players.positionOther')).map((group) =>
+    keepOrder ? { ...group, rows: [...group.rows].sort((a, b) => order.get(a.id)! - order.get(b.id)!) } : group,
+  )
 
   return (
     <div className="space-y-6">
@@ -21,9 +27,9 @@ export default function PositionGroupedPlayers({
           <h3 className="mb-3 font-display text-lg font-bold text-club-muted">
             {group.label}
           </h3>
-          <div className="-mx-1 flex gap-4 overflow-x-auto px-1 pb-2">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
             {group.rows.map((row) => (
-              <div key={row.id} className="w-36 shrink-0 sm:w-40">
+              <div key={row.id} className="min-w-0">
                 {renderCard(row)}
               </div>
             ))}
