@@ -42,6 +42,7 @@ const ja: Dict = {
   'nav.team.rankings': 'ランキング',
   'nav.team.coach': '監督・コーチ',
   'nav.team.youth': 'ユース',
+  'nav.team.directory': '選手名鑑',
   'nav.news': 'ニュース',
   'nav.news.all': 'すべてのニュース',
   'nav.news.results': '試合結果',
@@ -716,6 +717,7 @@ const ja: Dict = {
   'directory.public.col.assists': 'アシスト',
   'directory.public.col.total': '通算',
   'directory.public.galleryHeading': 'フォト',
+  'directory.public.lastSeason': '最終 {season}',
   'directory.public.close': '閉じる',
 
   // 公開画像の管理（選手編集ページ）
@@ -794,6 +796,7 @@ const en: Dict = {
   'nav.team.rankings': 'Rankings',
   'nav.team.coach': 'Coach',
   'nav.team.youth': 'Youth',
+  'nav.team.directory': 'Player Directory',
   'nav.news': 'News',
   'nav.news.all': 'All News',
   'nav.news.results': 'Match Results',
@@ -1452,6 +1455,7 @@ const en: Dict = {
   'directory.public.col.assists': 'Assists',
   'directory.public.col.total': 'Total',
   'directory.public.galleryHeading': 'Photos',
+  'directory.public.lastSeason': 'Last: {season}',
   'directory.public.close': 'Close',
 
   // Public images (player edit page)

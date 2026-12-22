@@ -3,8 +3,9 @@ import PageHeading from '@/components/PublicPageHeading'
 import PlayerCard from '@/components/PlayerCard'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { groupPlayersByPosition } from '@/lib/players'
-import { pubPlayerPhotoUrl, usePublicClub, type PubPlayer } from '@/lib/publicDirectory'
+import { pubPlayerPhotoUrl, usePublicClub, type PubPlayer, type PubPlayerSeason } from '@/lib/publicDirectory'
 import { supabase } from '@/lib/supabaseClient'
+import { useDocumentTitle } from '@/lib/useDocumentTitle'
 
 function sortByName(a: PubPlayer, b: PubPlayer) {
   return (a.name_kana || a.full_name).localeCompare(b.name_kana || b.full_name, 'ja')
@@ -16,18 +17,34 @@ export default function DirectoryHome() {
   const [players, setPlayers] = useState<PubPlayer[]>([])
   const [loading, setLoading] = useState(true)
   const [failed, setFailed] = useState(false)
+  // 選手ごとの最後に所属したシーズン（歴代・期限付き移籍中の表示用）
+  const [lastSeason, setLastSeason] = useState<Record<string, string>>({})
+
+  useDocumentTitle(club ? `${t('directory.public.siteName')} | ${club.name}` : null)
 
   useEffect(() => {
     let cancelled = false
-    supabase
-      .from('pub_players')
-      .select('*')
-      .then(({ data, error }) => {
-        if (cancelled) return
-        setPlayers(error ? [] : ((data ?? []) as PubPlayer[]))
-        setFailed(!!error)
-        setLoading(false)
-      })
+    Promise.all([
+      supabase.from('pub_players').select('*'),
+      supabase.from('pub_player_seasons').select('player_id, season_label, season_start_date'),
+    ]).then(([p, s]) => {
+      if (cancelled) return
+      setPlayers(p.error ? [] : ((p.data ?? []) as PubPlayer[]))
+      setFailed(!!p.error)
+      // 季節の取得に失敗しても一覧は出す（最終シーズンの表示だけ省く）
+      const latest: Record<string, { start: string; label: string }> = {}
+      for (const row of (s.error ? [] : (s.data ?? [])) as Pick<
+        PubPlayerSeason,
+        'player_id' | 'season_label' | 'season_start_date'
+      >[]) {
+        const start = row.season_start_date ?? ''
+        if (!latest[row.player_id] || start > latest[row.player_id].start) {
+          latest[row.player_id] = { start, label: row.season_label }
+        }
+      }
+      setLastSeason(Object.fromEntries(Object.entries(latest).map(([id, v]) => [id, v.label])))
+      setLoading(false)
+    })
     return () => {
       cancelled = true
     }
@@ -43,7 +60,18 @@ export default function DirectoryHome() {
   )
 
   function card(player: PubPlayer, showNumber: boolean) {
-    const subtitle = [player.position_main, player.age !== null ? `${player.age}${t('players.age')}` : null]
+    // 歴代・期限付き移籍中は、今の年齢ではなく最後に所属したシーズンを出す
+    const season = lastSeason[player.id]
+    const subtitle = [
+      player.position_main,
+      showNumber
+        ? player.age !== null
+          ? `${player.age}${t('players.age')}`
+          : null
+        : season
+          ? t('directory.public.lastSeason', { season })
+          : null,
+    ]
       .filter(Boolean)
       .join(' ・ ')
     return (

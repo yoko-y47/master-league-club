@@ -11,6 +11,8 @@ import {
   type PubPlayerSeasonStat,
 } from '@/lib/publicDirectory'
 import { playerImageUrl } from '@/lib/playerImages'
+import { usePublicClub } from '@/lib/publicDirectory'
+import { useDocumentTitle } from '@/lib/useDocumentTitle'
 import { supabase } from '@/lib/supabaseClient'
 
 type HistoryRow = {
@@ -114,6 +116,8 @@ export default function DirectoryPlayer() {
     return [...rows.values()].sort((a, b) => b.start.localeCompare(a.start))
   }, [seasons, stats])
 
+  const { club } = usePublicClub()
+  useDocumentTitle(player ? `${player.full_name} | ${club?.name ?? ''}`.trim() : null)
   const profile = usePubProfile(player ?? { profile_ja: null, profile_en: null })
 
   if (loading) return <p className="text-sm text-club-muted">{t('common.loading')}</p>

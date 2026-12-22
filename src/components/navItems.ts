@@ -18,6 +18,7 @@ export function getNavItems(t: (key: string) => string): NavItem[] {
         { to: '/team/rankings', label: t('nav.team.rankings') },
         { to: '/team/coach', label: t('nav.team.coach') },
         { to: '/team/youth', label: t('nav.team.youth') },
+        { to: '/directory', label: t('nav.team.directory') },
       ],
     },
     {
