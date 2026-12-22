@@ -715,6 +715,29 @@ const ja: Dict = {
   'directory.public.col.goals': '得点',
   'directory.public.col.assists': 'アシスト',
   'directory.public.col.total': '通算',
+  'directory.public.galleryHeading': 'フォト',
+  'directory.public.close': '閉じる',
+
+  // 公開画像の管理（選手編集ページ）
+  'directory.gallery.heading': '公開画像',
+  'directory.gallery.help':
+    '名鑑に載せる写真を管理します。追加した画像は非公開で始まり、「公開にする」を押した画像だけが名鑑に出ます。表紙にした画像は、名鑑の一覧と詳細の写真になります。なお、画像のURLを知っている人は、非公開の画像でもファイルを開けます。',
+  'directory.gallery.kindLabel': '種別',
+  'directory.gallery.kind.portraitUpper': '上半身',
+  'directory.gallery.kind.portraitFull': '全身',
+  'directory.gallery.kind.match': '試合',
+  'directory.gallery.kind.other': 'その他',
+  'directory.gallery.add': '画像を追加',
+  'directory.gallery.empty': '公開用の画像はまだありません。',
+  'directory.gallery.public': '公開',
+  'directory.gallery.private': '非公開',
+  'directory.gallery.cover': '表紙',
+  'directory.gallery.caption': 'キャプション（任意）',
+  'directory.gallery.makePublic': '公開にする',
+  'directory.gallery.makePrivate': '非公開にする',
+  'directory.gallery.setCover': '表紙にする',
+  'directory.gallery.moveUp': '前へ',
+  'directory.gallery.moveDown': '後ろへ',
 }
 
 const en: Dict = {
@@ -1412,6 +1435,29 @@ const en: Dict = {
   'directory.public.col.goals': 'Goals',
   'directory.public.col.assists': 'Assists',
   'directory.public.col.total': 'Total',
+  'directory.public.galleryHeading': 'Photos',
+  'directory.public.close': 'Close',
+
+  // Public images (player edit page)
+  'directory.gallery.heading': 'Public images',
+  'directory.gallery.help':
+    'Manage the photos for the directory. New images start private; only images you mark public appear. The cover image is the photo used in the directory list and detail page. Note that anyone who knows an image URL can open the file, even if it is private.',
+  'directory.gallery.kindLabel': 'Type',
+  'directory.gallery.kind.portraitUpper': 'Upper body',
+  'directory.gallery.kind.portraitFull': 'Full body',
+  'directory.gallery.kind.match': 'Match',
+  'directory.gallery.kind.other': 'Other',
+  'directory.gallery.add': 'Add image',
+  'directory.gallery.empty': 'No public images yet.',
+  'directory.gallery.public': 'Public',
+  'directory.gallery.private': 'Private',
+  'directory.gallery.cover': 'Cover',
+  'directory.gallery.caption': 'Caption (optional)',
+  'directory.gallery.makePublic': 'Make public',
+  'directory.gallery.makePrivate': 'Make private',
+  'directory.gallery.setCover': 'Set as cover',
+  'directory.gallery.moveUp': 'Move earlier',
+  'directory.gallery.moveDown': 'Move later',
 }
 
 export const translations: Record<Lang, Dict> = { ja, en }

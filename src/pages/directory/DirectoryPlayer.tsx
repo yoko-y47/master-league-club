@@ -6,9 +6,11 @@ import {
   pubPlayerPhotoUrl,
   usePubProfile,
   type PubPlayer,
+  type PubPlayerImage,
   type PubPlayerSeason,
   type PubPlayerSeasonStat,
 } from '@/lib/publicDirectory'
+import { playerImageUrl } from '@/lib/playerImages'
 import { supabase } from '@/lib/supabaseClient'
 
 type HistoryRow = {
@@ -40,6 +42,8 @@ export default function DirectoryPlayer() {
   const [player, setPlayer] = useState<PubPlayer | null>(null)
   const [seasons, setSeasons] = useState<PubPlayerSeason[]>([])
   const [stats, setStats] = useState<PubPlayerSeasonStat[]>([])
+  const [images, setImages] = useState<PubPlayerImage[]>([])
+  const [zoomed, setZoomed] = useState<PubPlayerImage | null>(null)
   const [loading, setLoading] = useState(true)
   const [failed, setFailed] = useState(false)
 
@@ -54,13 +58,16 @@ export default function DirectoryPlayer() {
     setLoading(true)
 
     async function load() {
-      const [p, s, st] = await Promise.all([
+      const [p, s, st, im] = await Promise.all([
         supabase.from('pub_players').select('*').eq('id', playerId).maybeSingle(),
         supabase.from('pub_player_seasons').select('*').eq('player_id', playerId),
         supabase.from('pub_player_season_stats').select('*').eq('player_id', playerId),
+        supabase.from('pub_player_images').select('*').eq('player_id', playerId).order('sort_order'),
       ])
       if (cancelled) return
+      // 画像だけ読めなくても、ページ自体は出す
       setFailed(!!(p.error || s.error || st.error))
+      setImages(im.error ? [] : ((im.data ?? []) as PubPlayerImage[]))
       setPlayer((p.data as PubPlayer | null) ?? null)
       setSeasons((s.data ?? []) as PubPlayerSeason[])
       setStats((st.data ?? []) as PubPlayerSeasonStat[])
@@ -262,6 +269,54 @@ export default function DirectoryPlayer() {
           )}
         </section>
       </div>
+
+      {images.length > 0 && (
+        <section className="mt-10">
+          <h2 className="mb-3 border-b-2 border-club-navy pb-1.5 font-display text-2xl font-extrabold leading-none text-club-navy">
+            {t('directory.public.galleryHeading')}
+          </h2>
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
+            {images.map((image) => (
+              <figure key={image.id} className="min-w-0">
+                <button
+                  type="button"
+                  onClick={() => setZoomed(image)}
+                  aria-label={image.caption || player.full_name}
+                  className="block w-full overflow-hidden rounded-sm bg-club-line/60"
+                >
+                  <img
+                    src={playerImageUrl(image.storage_path)}
+                    alt={image.caption || player.full_name}
+                    loading="lazy"
+                    className="aspect-[4/5] w-full object-cover"
+                  />
+                </button>
+                {image.caption && <figcaption className="mt-1 text-xs text-club-muted">{image.caption}</figcaption>}
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {zoomed && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          onClick={() => setZoomed(null)}
+          onKeyDown={(e) => e.key === 'Escape' && setZoomed(null)}
+          className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-3 bg-black/85 p-4"
+        >
+          <img
+            src={playerImageUrl(zoomed.storage_path)}
+            alt={zoomed.caption || player.full_name}
+            className="max-h-[80vh] max-w-full object-contain"
+          />
+          {zoomed.caption && <p className="text-sm text-white/80">{zoomed.caption}</p>}
+          <button type="button" autoFocus className="text-xs font-semibold text-white/70 hover:text-white">
+            {t('directory.public.close')}
+          </button>
+        </div>
+      )}
     </>
   )
 }

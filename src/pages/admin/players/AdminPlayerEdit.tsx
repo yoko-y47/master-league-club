@@ -3,9 +3,11 @@ import { useNavigate, useParams } from 'react-router-dom'
 import ImageCropModal from '@/components/ImageCropModal'
 import PageHeading from '@/components/PageHeading'
 import PlayerAvatar from '@/components/PlayerAvatar'
+import PlayerGallery from '@/components/admin/PlayerGallery'
 import PlayerPublishSettings from '@/components/admin/PlayerPublishSettings'
 import { useAuth } from '@/lib/AuthContext'
 import { useClub } from '@/lib/ClubContext'
+import { deletePlayerImageFiles } from '@/lib/playerImages'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { extractStoragePath } from '@/lib/storage'
 import { supabase } from '@/lib/supabaseClient'
@@ -281,6 +283,13 @@ export default function AdminPlayerEdit() {
 
   async function handleDeletePlayer() {
     if (!player) return
+    try {
+      // 公開画像のファイルを先に消す。消せなければ選手は消さない
+      await deletePlayerImageFiles(player.id)
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e))
+      return
+    }
     await supabase.from('players').delete().eq('id', player.id)
     navigate('/admin/players')
   }
@@ -673,6 +682,8 @@ export default function AdminPlayerEdit() {
         player={player}
         onSaved={(fields) => setPlayer((current) => (current ? { ...current, ...fields } : current))}
       />
+
+      <PlayerGallery playerId={player.id} />
 
       <section>
         <div className="mb-3 flex items-center justify-between">

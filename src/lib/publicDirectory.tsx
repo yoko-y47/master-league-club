@@ -59,6 +59,17 @@ export type PubPlayerSeasonStat = {
   assists: number
 }
 
+export type PubPlayerImage = {
+  id: string
+  player_id: string
+  kind: string
+  storage_bucket: string
+  storage_path: string
+  is_cover: boolean
+  sort_order: number
+  caption: string | null
+}
+
 // 表示する写真。公開用のカバー画像があればそれを、なければ従来の写真URLを使う
 export function pubPlayerPhotoUrl(player: Pick<PubPlayer, 'cover_path' | 'photo_url'>): string | null {
   if (player.cover_path) {

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import PageHeading from '@/components/PageHeading'
 import PlayerAvatar from '@/components/PlayerAvatar'
 import { useClub } from '@/lib/ClubContext'
+import { deletePlayerImageFiles } from '@/lib/playerImages'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { supabase } from '@/lib/supabaseClient'
 import { useStatusLabels, type Player, type SquadStatus } from '@/lib/players'
@@ -177,8 +178,15 @@ export default function AdminPlayerList() {
   }
 
   async function handleDelete(playerId: string) {
-    await supabase.from('players').delete().eq('id', playerId)
     setConfirmingDeleteId(null)
+    try {
+      // 公開画像のファイルを先に消す。消せなければ選手は消さない（ファイルだけ残るのを防ぐ）
+      await deletePlayerImageFiles(playerId)
+    } catch (e) {
+      window.alert(e instanceof Error ? e.message : String(e))
+      return
+    }
+    await supabase.from('players').delete().eq('id', playerId)
     await loadPlayers()
   }
 
