@@ -2,8 +2,11 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 import AdminLayout from '@/components/AdminLayout'
 import ClubGate from '@/components/ClubGate'
 import Layout from '@/components/Layout'
+import PublicDirectoryLayout from '@/components/PublicDirectoryLayout'
 import RequireAuth from '@/components/RequireAuth'
 import Login from '@/pages/auth/Login'
+import DirectoryHome from '@/pages/directory/DirectoryHome'
+import DirectoryPlayer from '@/pages/directory/DirectoryPlayer'
 import AccountPassword from '@/pages/account/AccountPassword'
 import Dashboard from '@/pages/Dashboard'
 import PlayerList from '@/pages/players/PlayerList'
@@ -44,6 +47,13 @@ export default function App() {
   return (
     <Routes>
       <Route path="login" element={<Login />} />
+
+      {/* 選手名鑑（一般公開）: ログイン不要。クラブ作成画面などには決して繋がない */}
+      <Route path="directory" element={<PublicDirectoryLayout />}>
+        <Route index element={<DirectoryHome />} />
+        <Route path="players" element={<Navigate to="/directory" replace />} />
+        <Route path="players/:playerId" element={<DirectoryPlayer />} />
+      </Route>
 
       <Route element={<RequireAuth />}>
         {/* パスワードの変更・再設定（クラブがなくても開ける） */}

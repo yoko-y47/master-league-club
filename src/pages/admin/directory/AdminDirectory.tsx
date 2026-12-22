@@ -240,6 +240,12 @@ export default function AdminDirectory() {
         <p className="mt-2 text-xs leading-relaxed text-club-muted">
           {club.name}。{t('directory.admin.clubHelp')}
         </p>
+        <p className="mt-2 text-xs text-club-muted">
+          {t('directory.admin.publicUrlHelp')}{' '}
+          <Link to="/directory" target="_blank" className="font-medium text-club-navy underline">
+            {t('directory.admin.openPublic')}
+          </Link>
+        </p>
         {confirming === 'clubOn' && (
           <ConfirmBar
             busy={busy}
