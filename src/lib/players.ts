@@ -16,6 +16,9 @@ export type Player = {
   photo_url: string | null
   joined_year: number | null
   promoted_year: number | null
+  is_public: boolean
+  profile_ja: string | null
+  profile_en: string | null
   created_at: string
 }
 

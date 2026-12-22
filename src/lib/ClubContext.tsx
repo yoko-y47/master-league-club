@@ -11,6 +11,8 @@ export type Club = {
   logo_url: string | null
   stadium_name: string | null
   description: string | null
+  directory_public: boolean
+  directory_show_overall: boolean
   created_at: string
 }
 

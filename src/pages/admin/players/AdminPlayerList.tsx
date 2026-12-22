@@ -20,6 +20,7 @@ export default function AdminPlayerList() {
   const [loading, setLoading] = useState(true)
   const [showForm, setShowForm] = useState(false)
   const [currentSeason, setCurrentSeason] = useState<Season | null>(null)
+  const [publicFilter, setPublicFilter] = useState<'all' | 'public' | 'private'>('all')
 
   const [fullName, setFullName] = useState('')
   const [givenNameEn, setGivenNameEn] = useState('')
@@ -438,14 +439,37 @@ export default function AdminPlayerList() {
       ) : players.length === 0 ? (
         <p className="text-sm text-club-muted">{t('players.empty')}</p>
       ) : (
+        <>
+        <div className="mb-3 flex items-center justify-end gap-2 text-xs text-club-muted">
+          <label htmlFor="player-public-filter">{t('directory.list.filterLabel')}</label>
+          <select
+            id="player-public-filter"
+            value={publicFilter}
+            onChange={(e) => setPublicFilter(e.target.value as 'all' | 'public' | 'private')}
+            className="rounded-md border border-club-line bg-white px-2 py-1 text-xs text-club-ink focus:border-club-navy focus:outline-none"
+          >
+            <option value="all">{t('directory.list.filterAll')}</option>
+            <option value="public">{t('directory.list.filterPublic')}</option>
+            <option value="private">{t('directory.list.filterPrivate')}</option>
+          </select>
+        </div>
         <div className="divide-y divide-club-line rounded-lg border border-club-line bg-white">
-          {players.map((player) => (
+          {players
+            .filter((player) => publicFilter === 'all' || (publicFilter === 'public') === player.is_public)
+            .map((player) => (
             <div key={player.id} className="flex items-center justify-between gap-4 px-4 py-3">
               <Link to={`/admin/players/${player.id}`} className="flex min-w-0 flex-1 items-center gap-3">
                 <PlayerAvatar name={player.full_name} photoUrl={player.photo_url} size="sm" />
                 <div className="min-w-0">
-                  <div className="truncate font-display text-sm font-semibold text-club-navy">
-                    {player.full_name}
+                  <div className="flex items-center gap-2">
+                    <span className="truncate font-display text-sm font-semibold text-club-navy">
+                      {player.full_name}
+                    </span>
+                    {player.is_public && (
+                      <span className="shrink-0 rounded-sm bg-emerald-700 px-1.5 py-0.5 text-[10px] font-semibold text-white">
+                        {t('directory.list.publicBadge')}
+                      </span>
+                    )}
                   </div>
                   <div className="text-xs text-club-muted">
                     {[player.nationality, player.age !== null ? `${player.age}${t('players.age')}` : null]
@@ -484,6 +508,7 @@ export default function AdminPlayerList() {
             </div>
           ))}
         </div>
+        </>
       )}
     </>
   )

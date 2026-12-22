@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom'
 import ImageCropModal from '@/components/ImageCropModal'
 import PageHeading from '@/components/PageHeading'
 import PlayerAvatar from '@/components/PlayerAvatar'
+import PlayerPublishSettings from '@/components/admin/PlayerPublishSettings'
 import { useAuth } from '@/lib/AuthContext'
 import { useClub } from '@/lib/ClubContext'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
@@ -667,6 +668,11 @@ export default function AdminPlayerEdit() {
           </button>
         </form>
       </section>
+
+      <PlayerPublishSettings
+        player={player}
+        onSaved={(fields) => setPlayer((current) => (current ? { ...current, ...fields } : current))}
+      />
 
       <section>
         <div className="mb-3 flex items-center justify-between">
