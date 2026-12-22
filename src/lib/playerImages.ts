@@ -64,3 +64,19 @@ export async function deletePlayerImageFiles(playerId: string): Promise<void> {
     if (removeError) throw removeError
   }
 }
+
+// ---- 人物マスター（非公開バケット player-references）----
+// 顔の正面・顔の斜め・全身。AI生成などの元にする基準画像で、公開も表紙もできない（DBの制約でも守っている）。
+export type MasterImageKind = 'face_front' | 'face_angle' | 'full_body'
+
+export const MASTER_IMAGE_KINDS: MasterImageKind[] = ['face_front', 'face_angle', 'full_body']
+
+export const MASTER_MAX_BYTES = 10 * 1024 * 1024 // バケットの上限（10MB）と同じ
+export const MASTER_MIME_EXT: Record<string, string> = {
+  'image/jpeg': 'jpg',
+  'image/png': 'png',
+  'image/webp': 'webp',
+}
+
+// 表示用の署名付きURLの有効時間（秒）。公開URLは存在しない
+export const MASTER_SIGNED_URL_SECONDS = 60 * 60

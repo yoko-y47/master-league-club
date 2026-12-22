@@ -738,6 +738,22 @@ const ja: Dict = {
   'directory.gallery.setCover': '表紙にする',
   'directory.gallery.moveUp': '前へ',
   'directory.gallery.moveDown': '後ろへ',
+
+  // 人物マスター（非公開）
+  'directory.ref.heading': '人物マスター（非公開）',
+  'directory.ref.help':
+    '顔の正面・顔の斜め・全身の基準画像を、1種類につき1枚ずつ置きます。名鑑には絶対に出ず、ログインした本人だけが見られます。元の画像のまま保存します（jpeg・png・webp、10MBまで）。',
+  'directory.ref.kind.faceFront': '顔（正面）',
+  'directory.ref.kind.faceAngle': '顔（斜め）',
+  'directory.ref.kind.fullBody': '全身',
+  'directory.ref.private': '非公開',
+  'directory.ref.empty': '未登録',
+  'directory.ref.noPreview': 'プレビューを読み込めません',
+  'directory.ref.add': '追加',
+  'directory.ref.replace': '差し替え',
+  'directory.ref.open': '元画像を開く',
+  'directory.ref.errorType': 'jpeg・png・webp の画像を選んでください。',
+  'directory.ref.errorSize': '10MBまでの画像を選んでください。',
 }
 
 const en: Dict = {
@@ -1458,6 +1474,22 @@ const en: Dict = {
   'directory.gallery.setCover': 'Set as cover',
   'directory.gallery.moveUp': 'Move earlier',
   'directory.gallery.moveDown': 'Move later',
+
+  // Reference images (private)
+  'directory.ref.heading': 'Reference images (private)',
+  'directory.ref.help':
+    'One base image each for face (front), face (angle) and full body. They are never shown in the directory and only you can see them when logged in. Stored as-is (jpeg, png or webp, up to 10 MB).',
+  'directory.ref.kind.faceFront': 'Face (front)',
+  'directory.ref.kind.faceAngle': 'Face (angle)',
+  'directory.ref.kind.fullBody': 'Full body',
+  'directory.ref.private': 'Private',
+  'directory.ref.empty': 'Not set',
+  'directory.ref.noPreview': 'Preview unavailable',
+  'directory.ref.add': 'Add',
+  'directory.ref.replace': 'Replace',
+  'directory.ref.open': 'Open original',
+  'directory.ref.errorType': 'Choose a jpeg, png or webp image.',
+  'directory.ref.errorSize': 'Choose an image of 10 MB or less.',
 }
 
 export const translations: Record<Lang, Dict> = { ja, en }

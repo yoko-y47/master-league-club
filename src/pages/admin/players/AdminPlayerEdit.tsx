@@ -4,6 +4,7 @@ import ImageCropModal from '@/components/ImageCropModal'
 import PageHeading from '@/components/PageHeading'
 import PlayerAvatar from '@/components/PlayerAvatar'
 import PlayerGallery from '@/components/admin/PlayerGallery'
+import PlayerReferences from '@/components/admin/PlayerReferences'
 import PlayerPublishSettings from '@/components/admin/PlayerPublishSettings'
 import { useAuth } from '@/lib/AuthContext'
 import { useClub } from '@/lib/ClubContext'
@@ -684,6 +685,8 @@ export default function AdminPlayerEdit() {
       />
 
       <PlayerGallery playerId={player.id} />
+
+      <PlayerReferences playerId={player.id} />
 
       <section>
         <div className="mb-3 flex items-center justify-between">
