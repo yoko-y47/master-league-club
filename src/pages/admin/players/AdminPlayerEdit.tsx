@@ -73,6 +73,9 @@ export default function AdminPlayerEdit() {
   const [confirmingDeleteMembershipId, setConfirmingDeleteMembershipId] = useState<string | null>(null)
   const [editingContractId, setEditingContractId] = useState<string | null>(null)
   const [editingContractValue, setEditingContractValue] = useState('')
+  const [editingNumberId, setEditingNumberId] = useState<string | null>(null)
+  const [editingNumberValue, setEditingNumberValue] = useState('')
+  const [numberMessage, setNumberMessage] = useState<{ id: string; text: string; isError: boolean } | null>(null)
 
   const [departingMembershipId, setDepartingMembershipId] = useState<string | null>(null)
   const [departureDate, setDepartureDate] = useState('')
@@ -348,6 +351,42 @@ export default function AdminPlayerEdit() {
   async function handleDeleteMembership(membershipId: string) {
     await supabase.from('squad_memberships').delete().eq('id', membershipId)
     setConfirmingDeleteMembershipId(null)
+    await loadMemberships()
+  }
+
+  async function handleSaveNumber(event: FormEvent, membership: { id: string; season_id: string }) {
+    event.preventDefault()
+    if (!club) return
+    setNumberMessage(null)
+    const next = editingNumberValue === '' ? null : Number(editingNumberValue)
+
+    const { error } = await supabase.from('squad_memberships').update({ squad_number: next }).eq('id', membership.id)
+    if (error) {
+      setNumberMessage({ id: membership.id, text: error.message, isError: true })
+      return
+    }
+    setEditingNumberId(null)
+
+    // 同じシーズンに同じ背番号の選手がいれば知らせる（保存はそのまま）
+    if (next !== null) {
+      const { data } = await supabase
+        .from('squad_memberships')
+        .select('players(full_name)')
+        .eq('club_id', club.id)
+        .eq('season_id', membership.season_id)
+        .eq('squad_number', next)
+        .neq('id', membership.id)
+      const names = ((data ?? []) as unknown as { players: { full_name: string } | null }[])
+        .map((row) => row.players?.full_name)
+        .filter(Boolean)
+      if (names.length > 0) {
+        setNumberMessage({
+          id: membership.id,
+          text: t('players.number.duplicate', { number: next, names: names.join('、') }),
+          isError: false,
+        })
+      }
+    }
     await loadMemberships()
   }
 
@@ -877,8 +916,43 @@ export default function AdminPlayerEdit() {
                     <span className="font-display text-sm font-semibold text-club-navy">
                       {membership.season_label}
                     </span>
-                    {membership.squad_number !== null && (
-                      <span className="text-xs text-club-muted">#{membership.squad_number}</span>
+                    {editingNumberId === membership.id ? (
+                      <form
+                        onSubmit={(e) => handleSaveNumber(e, membership)}
+                        className="flex items-center gap-2 text-xs text-club-muted"
+                      >
+                        <input
+                          type="number"
+                          min={1}
+                          max={99}
+                          autoFocus
+                          aria-label={t('players.form.squadNumber')}
+                          value={editingNumberValue}
+                          onChange={(e) => setEditingNumberValue(e.target.value)}
+                          className="w-16 rounded-md border border-club-line px-2 py-1 text-xs focus:border-club-navy focus:outline-none"
+                        />
+                        <button type="submit" className="font-semibold text-club-navy hover:underline">
+                          {t('common.save')}
+                        </button>
+                        <button type="button" onClick={() => setEditingNumberId(null)} className="hover:underline">
+                          {t('common.cancel')}
+                        </button>
+                      </form>
+                    ) : (
+                      <span className="flex items-center gap-2 text-xs text-club-muted">
+                        {membership.squad_number !== null && <span>#{membership.squad_number}</span>}
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setEditingNumberId(membership.id)
+                            setEditingNumberValue(membership.squad_number?.toString() ?? '')
+                            setNumberMessage(null)
+                          }}
+                          className="font-medium text-club-navy hover:underline"
+                        >
+                          {t('players.number.change')}
+                        </button>
+                      </span>
                     )}
                     {membership.position_main && (
                       <span className="text-xs text-club-muted">
@@ -889,6 +963,11 @@ export default function AdminPlayerEdit() {
                       {statusLabels[membership.status]}
                     </span>
                   </div>
+                  {numberMessage?.id === membership.id && (
+                    <p className={`text-xs ${numberMessage.isError ? 'text-red-600' : 'text-amber-700'}`}>
+                      {numberMessage.text}
+                    </p>
+                  )}
                   {(membership.overall_rating !== null || membership.potential_rating !== null) && (
                     <div className="text-xs text-club-muted">
                       OVR {membership.overall_rating ?? '—'} / POT {membership.potential_rating ?? '—'}
