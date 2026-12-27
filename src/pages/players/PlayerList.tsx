@@ -43,6 +43,7 @@ export default function PlayerList() {
         .from('squad_memberships')
         .select('*, players(*)')
         .eq('season_id', season.id)
+        .neq('status', 'retired') // 退団・引退した選手は、記録を残したまま一覧から外す
 
       setRows((data ?? []) as SquadRow[])
       setLoading(false)
