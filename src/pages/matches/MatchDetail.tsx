@@ -11,6 +11,7 @@ import {
   TEAM_STAT_KEYS,
   type Match,
   type MatchPlayerStat,
+  type MatchSubstitution,
   type MatchTeamStats,
 } from '@/lib/matches'
 
@@ -24,6 +25,7 @@ export default function MatchDetail() {
   const [match, setMatch] = useState<(Match & { competition_name: string; season_label: string }) | null>(null)
   const [stats, setStats] = useState<StatRow[]>([])
   const [teamStats, setTeamStats] = useState<MatchTeamStats | null>(null)
+  const [substitutions, setSubstitutions] = useState<MatchSubstitution[]>([])
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
@@ -31,7 +33,7 @@ export default function MatchDetail() {
     setLoading(true)
 
     async function load() {
-      const [{ data: matchData }, { data: statData }, { data: teamStatData }] = await Promise.all([
+      const [{ data: matchData }, { data: statData }, { data: teamStatData }, { data: subData }] = await Promise.all([
         supabase.from('matches').select('*, competitions(name), seasons(label)').eq('id', matchId).maybeSingle(),
         supabase
           .from('match_player_stats')
@@ -39,7 +41,9 @@ export default function MatchDetail() {
           .eq('match_id', matchId)
           .order('is_starting', { ascending: false }),
         supabase.from('match_team_stats').select('*').eq('match_id', matchId).maybeSingle(),
+        supabase.from('match_substitutions').select('*').eq('match_id', matchId).order('minute', { ascending: true }),
       ])
+      setSubstitutions((subData as MatchSubstitution[] | null) ?? [])
       setTeamStats((teamStatData as MatchTeamStats | null) ?? null)
 
       if (matchData) {
@@ -70,6 +74,7 @@ export default function MatchDetail() {
   const result = matchResult(match)
   const starters = stats.filter((s) => s.is_starting)
   const bench = stats.filter((s) => !s.is_starting)
+  const playerNames = new Map(stats.map((s) => [s.player_id, s.player_name]))
   const teamStatRows = TEAM_STAT_KEYS.filter(
     (key) => teamStats && (teamStats.own[key] !== undefined || teamStats.opponent[key] !== undefined),
   )
@@ -178,6 +183,46 @@ export default function MatchDetail() {
           )}
         </section>
       </div>
+
+      {substitutions.length > 0 && (
+        <section className="mt-10">
+          <h2 className="mb-3 border-b-2 border-club-navy pb-1.5 font-display text-2xl font-extrabold leading-none text-club-navy">
+            {t('matches.substitutions')}
+          </h2>
+          <ul className="divide-y divide-club-line">
+            {substitutions.map((change) => (
+              <li key={change.id} className="flex items-center gap-4 px-1 py-2.5">
+                <span className="w-12 shrink-0 font-display text-2xl font-black leading-none text-club-navy">
+                  {change.minute}'
+                </span>
+                <div className="grid min-w-0 flex-1 gap-x-4 gap-y-1 sm:grid-cols-2">
+                  {(
+                    [
+                      ['OUT', change.player_off_id],
+                      ['IN', change.player_on_id],
+                    ] as const
+                  ).map(([direction, playerId]) => (
+                    <Link
+                      key={direction}
+                      to={`/players/${playerId}`}
+                      className="flex min-w-0 items-baseline gap-2 hover:underline"
+                    >
+                      <span
+                        className={`w-7 shrink-0 text-xs font-bold ${direction === 'IN' ? 'text-club-navy' : 'text-club-muted'}`}
+                      >
+                        {direction}
+                      </span>
+                      <span className="min-w-0 break-words text-sm font-medium text-club-navy">
+                        {playerNames.get(playerId) ?? '?'}
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {teamStats && teamStatRows.length > 0 && (
         <section className="mt-10">
