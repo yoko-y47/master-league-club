@@ -753,6 +753,20 @@ export default function AdminMatchEdit() {
       }
     }
 
+    if (substitutions.length > 0) {
+      lines.push('')
+      lines.push(t('matches.report.subsHeading'))
+      for (const s of substitutions) {
+        lines.push(
+          t('matches.report.subLine', {
+            minute: `${s.minute}`,
+            off: playerName(s.player_off_id),
+            on: playerName(s.player_on_id),
+          }),
+        )
+      }
+    }
+
     const body = lines.join('\n').trim()
 
     const { data: article, error } = await supabase
