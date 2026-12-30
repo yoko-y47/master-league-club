@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import PageHeading from '@/components/PageHeading'
+import PositionPicker from '@/components/admin/PositionPicker'
 import PlayerAvatar from '@/components/PlayerAvatar'
 import { useClub } from '@/lib/ClubContext'
 import { deletePlayerImageFiles } from '@/lib/playerImages'
@@ -299,6 +300,14 @@ export default function AdminPlayerList() {
                 {t('players.membershipHeading')}（{currentSeason.label}）
               </h3>
               <div className="grid gap-3 md:grid-cols-3">
+                <div className="md:col-span-3">
+                  <PositionPicker
+                    main={positionMain}
+                    sub={positionSub}
+                    onMainChange={setPositionMain}
+                    onSubChange={setPositionSub}
+                  />
+                </div>
                 <div>
                   <label className="mb-1 block text-xs font-medium text-club-muted">
                     {t('players.form.squadNumber')}{t('common.optional')}
@@ -325,29 +334,6 @@ export default function AdminPlayerList() {
                       </option>
                     ))}
                   </select>
-                </div>
-                <div>
-                  <label className="mb-1 block text-xs font-medium text-club-muted">
-                    {t('players.form.positionMain')}{t('common.optional')}
-                  </label>
-                  <input
-                    type="text"
-                    value={positionMain}
-                    onChange={(e) => setPositionMain(e.target.value)}
-                    placeholder="e.g. FW, MF, DF, GK"
-                    className="w-full rounded-md border border-club-line px-3 py-2 text-sm focus:border-club-navy focus:outline-none"
-                  />
-                </div>
-                <div>
-                  <label className="mb-1 block text-xs font-medium text-club-muted">
-                    {t('players.form.positionSub')}{t('common.optional')}
-                  </label>
-                  <input
-                    type="text"
-                    value={positionSub}
-                    onChange={(e) => setPositionSub(e.target.value)}
-                    className="w-full rounded-md border border-club-line px-3 py-2 text-sm focus:border-club-navy focus:outline-none"
-                  />
                 </div>
                 <div>
                   <label className="mb-1 block text-xs font-medium text-club-muted">

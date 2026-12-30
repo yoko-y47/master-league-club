@@ -6,6 +6,7 @@ import PlayerAvatar from '@/components/PlayerAvatar'
 import PlayerGallery from '@/components/admin/PlayerGallery'
 import PlayerReferences from '@/components/admin/PlayerReferences'
 import PlayerPublishSettings from '@/components/admin/PlayerPublishSettings'
+import PositionPicker from '@/components/admin/PositionPicker'
 import { useAuth } from '@/lib/AuthContext'
 import { useClub } from '@/lib/ClubContext'
 import { deletePlayerImageFiles } from '@/lib/playerImages'
@@ -73,6 +74,10 @@ export default function AdminPlayerEdit() {
   const [confirmingDeleteMembershipId, setConfirmingDeleteMembershipId] = useState<string | null>(null)
   const [editingContractId, setEditingContractId] = useState<string | null>(null)
   const [editingContractValue, setEditingContractValue] = useState('')
+  const [editingPositionId, setEditingPositionId] = useState<string | null>(null)
+  const [editingPositionMain, setEditingPositionMain] = useState('')
+  const [editingPositionSub, setEditingPositionSub] = useState('')
+  const [positionError, setPositionError] = useState<string | null>(null)
   const [editingNumberId, setEditingNumberId] = useState<string | null>(null)
   const [editingNumberValue, setEditingNumberValue] = useState('')
   const [numberMessage, setNumberMessage] = useState<{ id: string; text: string; isError: boolean } | null>(null)
@@ -351,6 +356,20 @@ export default function AdminPlayerEdit() {
   async function handleDeleteMembership(membershipId: string) {
     await supabase.from('squad_memberships').delete().eq('id', membershipId)
     setConfirmingDeleteMembershipId(null)
+    await loadMemberships()
+  }
+
+  async function handleSavePosition(membershipId: string) {
+    setPositionError(null)
+    const { error } = await supabase
+      .from('squad_memberships')
+      .update({ position_main: editingPositionMain || null, position_sub: editingPositionSub || null })
+      .eq('id', membershipId)
+    if (error) {
+      setPositionError(error.message)
+      return
+    }
+    setEditingPositionId(null)
     await loadMemberships()
   }
 
@@ -794,27 +813,12 @@ export default function AdminPlayerEdit() {
                 ))}
               </select>
             </div>
-            <div>
-              <label className="mb-1 block text-xs font-medium text-club-muted">
-                {t('players.form.positionMain')}
-              </label>
-              <input
-                type="text"
-                value={newPositionMain}
-                onChange={(e) => setNewPositionMain(e.target.value)}
-                placeholder="e.g. FW, MF, DF, GK"
-                className="w-full rounded-md border border-club-line px-3 py-2 text-sm focus:border-club-navy focus:outline-none"
-              />
-            </div>
-            <div>
-              <label className="mb-1 block text-xs font-medium text-club-muted">
-                {t('players.form.positionSub')}{t('common.optional')}
-              </label>
-              <input
-                type="text"
-                value={newPositionSub}
-                onChange={(e) => setNewPositionSub(e.target.value)}
-                className="w-full rounded-md border border-club-line px-3 py-2 text-sm focus:border-club-navy focus:outline-none"
+            <div className="md:col-span-3">
+              <PositionPicker
+                main={newPositionMain}
+                sub={newPositionSub}
+                onMainChange={setNewPositionMain}
+                onSubChange={setNewPositionSub}
               />
             </div>
             <div>
@@ -954,11 +958,24 @@ export default function AdminPlayerEdit() {
                         </button>
                       </span>
                     )}
-                    {membership.position_main && (
-                      <span className="text-xs text-club-muted">
-                        {[membership.position_main, membership.position_sub].filter(Boolean).join(' / ')}
-                      </span>
-                    )}
+                    <span className="flex items-center gap-2 text-xs text-club-muted">
+                      {(membership.position_main || membership.position_sub) && (
+                        <span>{[membership.position_main, membership.position_sub].filter(Boolean).join(' / ')}</span>
+                      )}
+                      <button
+                        type="button"
+                        aria-expanded={editingPositionId === membership.id}
+                        onClick={() => {
+                          setEditingPositionId(editingPositionId === membership.id ? null : membership.id)
+                          setEditingPositionMain(membership.position_main ?? '')
+                          setEditingPositionSub(membership.position_sub ?? '')
+                          setPositionError(null)
+                        }}
+                        className="font-medium text-club-navy hover:underline"
+                      >
+                        {t('players.position.change')}
+                      </button>
+                    </span>
                     <span className="rounded-full bg-club-bg px-2 py-0.5 text-[10px] font-semibold text-club-muted">
                       {statusLabels[membership.status]}
                     </span>
@@ -1057,6 +1074,34 @@ export default function AdminPlayerEdit() {
                   </div>
                 )}
               </div>
+
+              {editingPositionId === membership.id && (
+                <div className="border-t border-club-line bg-club-bg px-4 py-3">
+                  <PositionPicker
+                    main={editingPositionMain}
+                    sub={editingPositionSub}
+                    onMainChange={setEditingPositionMain}
+                    onSubChange={setEditingPositionSub}
+                  />
+                  {positionError && <p className="mt-2 text-sm text-red-600">{positionError}</p>}
+                  <div className="mt-3 flex items-center gap-4 text-xs">
+                    <button
+                      type="button"
+                      onClick={() => handleSavePosition(membership.id)}
+                      className="rounded-md bg-club-navy px-4 py-2 font-semibold text-white hover:opacity-90"
+                    >
+                      {t('common.save')}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setEditingPositionId(null)}
+                      className="text-club-muted hover:underline"
+                    >
+                      {t('common.cancel')}
+                    </button>
+                  </div>
+                </div>
+              )}
 
               {departingMembershipId === membership.id && (
                 <div className="grid gap-3 border-t border-club-line bg-club-bg px-4 py-3 md:grid-cols-4">
